@@ -1,0 +1,177 @@
+version: v0.4
+project:
+  name: When unfair dice need at least four ways to make one sum
+  description: Suppose the attainable sums of two independent finite integer-valued dice are
+    equally likely. If their labels carry at most two and four distinct probabilities respectively,
+    then either both dice are fair or some total has at least four representations. Further
+    results concern two rolls of the same die and products of the polynomials of its probability
+    classes.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.PR
+  - math.CO
+  msc2020:
+  - 60E05
+  - 11B13
+sources:
+- title: When unfair dice need at least four ways to make one sum
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01146v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Letac’s dice conjecture holds if either die has totally real probabilities
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00827v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Totally real probabilities on one die imply that both dice are fair. This excludes the
+    quadratic case.
+- title: If two unfair dice give equally likely sums, one die must assign at least three different
+    probabilities to its numbers
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00755v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The proofs use normalized weights and the obstruction for a weight of one half.
+- title: Any counterexample to Letac's dice conjecture has at least eight labels of submaximal
+    probability
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00708v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The definitions of independent dice and uniform sums and the endpoint lemmas are reused.
+- title: A proof attempt on the unfair-dice conjecture
+  authors:
+  - C. D. Long
+  id: https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/coefficient_fields.md
+  type: paper
+  relationship: background
+  note: The coefficient field and the span of the weights motivate the class-product calculation.
+- title: 'Two unfair-dice papers: comparison and further deductions'
+  authors:
+  - C. D. Long
+  id: https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/two_papers.md
+  type: paper
+  relationship: background
+  note: Background on excluding low degree.
+- title: 'The unfair 0–1 polynomial conjecture (MathOverflow 339137): an iterated support-cut
+    criterion'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24808869
+  type: paper
+  relationship: background
+  note: The polynomial model for dice.
+- title: Progress on the unfair 0–1-polynomials conjecture using linear recurrences and numerical
+    analysis
+  authors:
+  - L. Ghidelli
+  id: https://arxiv.org/abs/2209.09843v1
+  type: paper
+  relationship: background
+  note: The polynomial model underlying integrality of the weights.
+related_formalizations:
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/6c6e55a6d2d0cb5e822b8eeb70b120c1b9c6a159/letac-totally-real-probabilities/lean
+  relationship: builds-on
+  note: Uses the totally real fairness theorem to exclude the quadratic case.
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean
+  relationship: builds-on
+  note: Uses the normalized weight sets and arithmetic of weights through LetacReal.
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/76c2a3de982a53259be479b6f7488faf4b618bf5/letac-unfair-dice/lean
+  relationship: builds-on
+  note: Uses the die model, normalization, integrality and endpoint results through LetacValues.
+status:
+  scope: Nine targets cover Theorems 1, 2 and 4, Lemma 3 and the 123 exclusions on the explicit
+    159-entry list in Proposition 5. The three-representation theorem has no table hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Codex sessions developed the arguments, manuscript and verification programs
+      under human direction. Separate checks covered the written proof, finite certificates
+      and exposition. See https://hexagonmath.org/2612.01146v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex wrote Lean proofs locally with Mathlib. Python enumerated candidate data
+      and constructed integer certificates. Lean verifies case coverage for the fairness theorem
+      and checks the certificates by kernel reduction.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Rational linear maps replace conjugate evaluations in the two-roll and class-product
+    arguments. Symmetric matrices represent quadratic forms. Label shifts allow arbitrary integer
+    supports. The main theorem uses an enlarged finite set of candidate cases and a separate
+    finite Fourier argument. Proposition 5 takes the paper’s 159 cubic tables as explicit data,
+    verifies distinctness and proves 123 exclusions without a multiplicity bound. The generation
+    of the list from the paper’s admissibility test and the illustrative examples are outside
+    the targets. The remaining 36 tables have no asserted status. Only the independent Challenge
+    has placeholders.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: Letac
+  statements:
+  - source: Theorem 1, fairness
+    lean: Letac.Rolls.fairness
+    module: LetacRollsSolution
+    status: proved
+  - source: Theorem 1, four representations
+    lean: Letac.Rolls.four_ways
+    module: LetacRollsSolution
+    status: proved
+  - source: Theorem 2(i), a second unordered representation
+    lean: Letac.Rolls.second_pair
+    module: LetacRollsSolution
+    status: proved
+  - source: Theorem 2(ii), rational probability ratio
+    lean: Letac.Rolls.rational_ratio
+    module: LetacRollsSolution
+    status: proved
+  - source: Theorem 4, independent quadratic relations and rank three
+    lean: Letac.Rolls.product_relations
+    module: LetacRollsSolution
+    status: proved
+  - source: Theorem 4, independence test for fairness
+    lean: Letac.Rolls.independence_test
+    module: LetacRollsSolution
+    status: proved
+  - source: Proposition 5, at least 123 exclusions among 159 specified cubic tables
+    lean: Letac.Rolls.cubic_exclusions
+    module: LetacRollsSolution
+    status: proved
+  - source: Lemma 3, normalization, integrality, fairness and common field
+    lean: Letac.Rolls.normalization
+    module: LetacRollsSolution
+    status: proved
+  - source: Lemma 3, first fractional weights
+    lean: Letac.Rolls.first_fraction
+    module: LetacRollsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

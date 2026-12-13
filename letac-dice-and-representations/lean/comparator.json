@@ -1,0 +1,21 @@
+{
+  "challenge_module": "LetacRollsChallenge",
+  "solution_module": "LetacRollsSolution",
+  "theorem_names": [
+    "Letac.Rolls.fairness",
+    "Letac.Rolls.four_ways",
+    "Letac.Rolls.second_pair",
+    "Letac.Rolls.rational_ratio",
+    "Letac.Rolls.product_relations",
+    "Letac.Rolls.independence_test",
+    "Letac.Rolls.cubic_exclusions",
+    "Letac.Rolls.normalization",
+    "Letac.Rolls.first_fraction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

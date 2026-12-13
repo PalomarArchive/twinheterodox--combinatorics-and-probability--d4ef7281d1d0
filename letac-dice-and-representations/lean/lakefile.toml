@@ -1,0 +1,27 @@
+name = "letac-dice-and-representations"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LetacRolls"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "letac-totally-real-probabilities"
+path = "../../letac-totally-real-probabilities/lean"
+
+[[lean_lib]]
+name = "LetacRolls"
+
+[[lean_lib]]
+name = "LetacRollsSolution"
+
+[[lean_lib]]
+name = "LetacRollsChallenge"
