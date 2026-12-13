@@ -3,7 +3,7 @@
   "output": "output/pdf/letac-unfair-dice.pdf",
   "date": "2026-12-07",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "command": "make",
+  "command": "make output/pdf/letac-unfair-dice.pdf",
   "source_date_epoch": 1796644800,
   "pages": 13,
   "pdf_author": "twinheterodox",
@@ -12,11 +12,19 @@
     "command": "python3 checks/verify.py --jar /path/to/smtinterpol.jar",
     "python_flint": "0.9.0",
     "smtinterpol": "2.5-1388-ga5a4ab0c",
-    "integer_polynomial_enumerations": ["1-6", "1-7"],
+    "integer_polynomial_enumerations": [
+      "1-6",
+      "1-7"
+    ],
     "geometry_proof_objects": 45,
     "weight_proof_objects": 580,
     "all_proofs_accepted_without_holes": true,
-    "singular_assignment_counts_for_five_interiors": [2, 3, 5, 9],
+    "singular_assignment_counts_for_five_interiors": [
+      2,
+      3,
+      5,
+      9
+    ],
     "all_185_endpoint_choices_excluded": true,
     "alternate_two_and_five_proof": {
       "command": "python3 checks/verify.py --case 2-5-large --jar /path/to/smtinterpol.jar --jobs 4",
@@ -26,18 +34,13 @@
     }
   },
   "layout_checks": {
-    "all_pages_raster_reviewed": true,
     "unresolved_references_or_citations": false,
     "overfull_boxes": false,
-    "internal_link_annotations": 76,
-    "external_link_annotations": 7,
+    "internal_link_annotations": 79,
+    "external_link_annotations": 8,
     "embedded_files": 0,
-    "proof_archive_url": "https://github.com/twinheterodox/combinatorics-and-probability/releases/download/letac-v1.0.0/letac-proofs-v1.zip",
-    "proof_archive_page": 8,
-    "proof_archive_entries_verified": 20,
-    "blue_text_present_at_every_link": true,
-    "all_internal_destinations_resolved": true,
-    "verification_command_copies_with_ascii_hyphens": true,
+    "lean_link_page": 9,
     "qpdf_structural_check_passed": true
-  }
+  },
+  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/76c2a3de982a53259be479b6f7488faf4b618bf5/letac-unfair-dice/lean/README.md"
 }

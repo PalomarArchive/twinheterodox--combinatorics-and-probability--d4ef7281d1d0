@@ -17,6 +17,12 @@ collide, no positive assignment of probabilities can make the sums uniform.
 
 <https://github.com/twinheterodox/combinatorics-and-probability/blob/main/letac-unfair-dice/output/pdf/letac-unfair-dice.pdf>
 
+## Lean formalization
+
+[Hexagon 2612.00708v1](https://hexagonmath.org/2612.00708v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/76c2a3de982a53259be479b6f7488faf4b618bf5/letac-unfair-dice/lean/README.md) · [Eight statements](lean/LetacChallenge.lean)
+
+Lean proves both lighter-label bounds and the support criterion, including uniqueness. Its finite proof uses certificates checked by the Lean kernel. The [build guide](lean/README.md) describes the proof and its scope.
+
 ## Download the verification archive used in Section 5
 
 <https://github.com/twinheterodox/combinatorics-and-probability/releases/download/letac-v1.0.0/letac-proofs-v1.zip>
