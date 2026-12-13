@@ -1,0 +1,22 @@
+{
+  "challenge_module": "LetacValuesChallenge",
+  "solution_module": "LetacValuesSolution",
+  "theorem_names": [
+    "Letac.two_probabilities",
+    "Letac.algebraic_integer",
+    "Letac.one_exception",
+    "Letac.golden_ratio",
+    "Letac.two_representations",
+    "Letac.minimum_weight",
+    "Letac.thin_weights",
+    "Letac.directed_cycle",
+    "Letac.predecessor_sums",
+    "Letac.triple_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

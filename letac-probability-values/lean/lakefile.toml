@@ -1,0 +1,27 @@
+name = "letac-probability-values"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LetacValues"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "letac-unfair-dice"
+path = "../../letac-unfair-dice/lean"
+
+[[lean_lib]]
+name = "LetacValues"
+
+[[lean_lib]]
+name = "LetacValuesSolution"
+
+[[lean_lib]]
+name = "LetacValuesChallenge"
