@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
-\usepackage[letterpaper,hmargin=1.05in,top=.85in,bottom=.9in]{geometry}
+\usepackage[letterpaper,hmargin=1in,vmargin=.78in]{geometry}
 \usepackage{xcolor}
 \definecolor{linkblue}{HTML}{14568C}
 \usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
@@ -16,7 +16,7 @@
 \newcommand{\R}{\mathbb{R}}
 \DeclareMathOperator{\Nm}{Norm}
 \setlength{\emergencystretch}{1em}
-\raggedbottom
+\linespread{0.965}\raggedbottom
 \title{\vspace{-1.8em}Letac's dice conjecture holds\\
 if either die has totally real probabilities}
 \author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
@@ -278,7 +278,13 @@ of Proposition~\ref{prop:ap} on all 2,067 qualifying pairs. An independent
 audit checked all four proofs and extended the enumeration through label~8
 (65,536 ordered pairs).
 
-\begin{thebibliography}{9}\small\raggedright
+\section*{Lean}
+The \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/6c6e55a6d2d0cb5e822b8eeb70b120c1b9c6a159/letac-totally-real-probabilities/lean/README.md}{Lean~4 formalization} proves
+Theorems~\ref{thm:main} and~\ref{thm:count}, Corollary~\ref{cor:gold}
+and Proposition~\ref{prop:ap}. It also proves the weighted identity
+\eqref{eq:energy} and the sufficient condition on difference weights.
+
+\begin{thebibliography}{9}\footnotesize\raggedright
 \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
 \bibitem{kr}
 M. Krasner and B. Ranulac,

@@ -13,6 +13,14 @@ than sums. A second application proves fairness with arbitrary
 probabilities if, for each difference, the first labels of the pairs
 giving that difference form an arithmetic progression.
 
+## Lean formalization
+
+[Hexagon 2612.00827v1](https://hexagonmath.org/2612.00827v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/6c6e55a6d2d0cb5e822b8eeb70b120c1b9c6a159/letac-totally-real-probabilities/lean/README.md) · [Nine statements](lean/LetacRealChallenge.lean)
+
+Lean proves all four numbered results, including the golden-ratio exclusion and the progression inequality. The [build guide](lean/README.md) explains the field argument and how to reproduce verification.
+
+## Reproduce the computations
+
 Run make in this directory to build the PDF with pdfLaTeX, Latin Modern,
 microtype, the AMS packages, geometry, xcolor and hyperref. Run make check
 to verify the weighted counting identity and the progression inequality

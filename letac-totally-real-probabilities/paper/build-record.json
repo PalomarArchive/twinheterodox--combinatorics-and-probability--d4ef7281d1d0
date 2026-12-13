@@ -3,7 +3,7 @@
   "output": "output/pdf/letac-totally-real-probabilities.pdf",
   "date": "2026-12-08",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "command": "make",
+  "command": "make output/pdf/letac-totally-real-probabilities.pdf",
   "source_date_epoch": 1796731200,
   "pages": 4,
   "pdf_author": "twinheterodox",
@@ -24,12 +24,13 @@
     "pairs_with_strict_inequality_among_those": 3274
   },
   "pdf_checks": {
-    "internal_link_annotations": 30,
-    "external_link_annotations": 6,
-    "all_internal_destinations_resolved": true,
-    "all_links_contain_colored_text": "#14568c",
-    "fonts_embedded": 15,
+    "unresolved_references_or_citations": false,
+    "overfull_boxes": false,
+    "internal_link_annotations": 35,
+    "external_link_annotations": 7,
     "embedded_files": 0,
-    "qpdf_check_passed": true
-  }
+    "lean_link_page": 4,
+    "qpdf_structural_check_passed": true
+  },
+  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/6c6e55a6d2d0cb5e822b8eeb70b120c1b9c6a159/letac-totally-real-probabilities/lean/README.md"
 }
