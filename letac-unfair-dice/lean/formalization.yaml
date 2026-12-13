@@ -1,0 +1,132 @@
+version: v0.4
+project:
+  name: Any counterexample to Letac's dice conjecture has at least eight labels of submaximal
+    probability
+  description: For two independent finite integer-valued dice with a uniform sum on its support,
+    at most seven labels below their respective maximum probabilities force both dice to be
+    fair. If one die has just one such label, the other has at least eight.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.PR
+  - math.CO
+  msc2020:
+  - 60E05
+  - 11C08
+sources:
+- title: Any counterexample to Letac's dice conjecture has at least eight labels of submaximal
+    probability
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00708v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: 'Green’s Problem 28: At Least Six Below-Maximum Atoms in Any Counterexample'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24741281
+  type: paper
+  relationship: background
+  note: The bound through five lighter labels. The Lean proof includes these cases.
+- title: 'Green’s Problem 28: The (1,5) Case and Restrictions on Fractional Coefficients'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24767613
+  type: paper
+  relationship: background
+  note: Endpoint restrictions and the earlier exclusion of one plus five. These arguments are
+    proved within the project.
+- title: If two unfair dice give equally likely sums, one die must assign at least three different
+    probabilities to its numbers
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00755v1
+  type: paper
+  relationship: background
+  note: The later paper supplies the common-probability argument and the least non-initial
+    unit argument. Here a finite correlation identity gives the estimate for two probability
+    values.
+related_formalizations: []
+status:
+  scope: Eight unconditional targets cover both main theorems, existence and uniqueness for
+    at most eleven support labels, the twelve-label restriction, the common-probability case
+    and six excluded splits. The coefficient-field appendix is outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Three Codex sessions developed the argument, ran the computations, wrote the
+      manuscript and checked the results under human direction. A separate audit included the
+      principal theorems and both finite verification routes. See https://hexagonmath.org/2612.00708v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex wrote and checked the Lean proof locally with Mathlib. Python, Z3 and
+      HiGHS helped find cases and integer certificates. Lean verifies coverage, the arithmetic
+      contradictions and their application to actual dice. No solver or external archive is
+      a proof dependency.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: A die has a finite nonempty integer support and a positive normalized real mass
+    function. Pair probabilities are products. The proof uses its own finite splits, exact
+    certificate arithmetic and a correlation estimate for the common-probability case. That
+    estimate establishes the stronger conclusion of the subsequent paper. The supplementary
+    coefficient-field results and the original computer proof traces are outside these statements.
+    Placeholders occur only in the independent Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: Letac
+  statements:
+  - source: Theorem 1, fairness through seven lighter labels
+    lean: Letac.seven_lighter
+    module: LetacSolution
+    status: proved
+  - source: Theorem 2, one lighter label on the first die
+    lean: Letac.one_lighter
+    module: LetacSolution
+    status: proved
+  - source: Corollary 3, existence on specified supports
+    lean: Letac.existence
+    module: LetacSolution
+    status: proved
+  - source: Corollary 3, uniqueness of the marginal probabilities
+    lean: Letac.uniqueness
+    module: LetacSolution
+    status: proved
+  - source: Section 4, the possible support sizes for twelve labels
+    lean: Letac.twelve_labels
+    module: LetacSolution
+    status: proved
+  - source: Section 2, the common-probability proposition, strengthened to fairness
+    lean: Letac.common_probability
+    module: LetacSolution
+    status: proved
+  - source: Section 3, the four positional exclusions
+    lean: Letac.position_splits
+    module: LetacSolution
+    status: proved
+  - source: Section 4, the two single-label exclusions
+    lean: Letac.single_splits
+    module: LetacSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

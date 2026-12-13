@@ -1,0 +1,126 @@
+module
+
+public import Letac.Three
+public import Letac.Check33P3
+
+@[expose] public section
+noncomputable section
+namespace Letac.Grid
+open Finset
+
+namespace Three
+variable {A B : Die} {x m X y n Y : ℤ} (s : Three A B x m X y n Y)
+include s
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 4096
+
+
+set_option linter.unusedVariables false in
+theorem case3
+    (e0 : x+n ≠ m+y)
+    (e1 : x+Y = m+n)
+    (e2 : x+n ≠ X+y)
+    (e3 : x+Y ≠ X+n)
+    (e4 : m+n ≠ X+y)
+    (e5 : m+Y ≠ X+n)
+    : False := by
+  have lxm := s.xm
+  have lmX := s.mX
+  have lyn := s.yn
+  have lnY := s.nY
+  have spans := s.spans
+  have wl : B.weight y = 1-A.weight x := by linarith only [s.left]
+  have wr : B.weight Y = 1-A.weight X := by linarith only [s.right]
+  apply g33p3 s.data (flags A B x m X y n Y) (fun i ↦ bits _ _ _ _ _ _ _ _ i)
+  · simp [Ban,g33p3rules]
+  · change A.weight m * B.weight n + (A.weight x * (1-A.weight X) + (-1)) = 0
+    have h := s.equation s.hx s.hY
+    rw [show B.coeff (x+Y-x) = B.weight Y from by rw [show x+Y-x = Y by omega,Die.coeff_light s.hY]] at h
+    rw [show B.coeff (x+Y-m) = B.weight n from by rw [show x+Y-m = n by omega,Die.coeff_light s.hn]] at h
+    rw [s.unif.swap.coeff (x+Y-X) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    have hA0 : A.indicator (x+Y-y) = 0 := by
+      convert s.a0 _ s.hY using 2
+    rw [hA0] at h
+    have hA1 : A.indicator (x+Y-n) = 0 := by
+      convert Die.indicator_light s.hm using 2; omega
+    rw [hA1] at h
+    have hA2 : A.indicator (x+Y-Y) = 0 := by
+      convert Die.indicator_light s.hx using 2; omega
+    rw [hA2] at h
+    have hB2 : B.indicator (x+Y-X) = 0 := by
+      convert s.b1 _ s.hx using 2; omega
+    rw [hB2] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (X+y-m) * A.weight m + (A.indicator (X+y-n) * B.weight n + (A.weight X * (1-A.weight x) + (-1))) = 0
+    have h := s.equation s.hX s.hy
+    rw [s.unif.swap.coeff (X+y-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [s.unif.swap.coeff (X+y-m) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (X+y-X) = B.weight y from by rw [show X+y-X = y by omega,Die.coeff_light s.hy]] at h
+    have hA0 : A.indicator (X+y-y) = 0 := by
+      convert Die.indicator_light s.hX using 2; omega
+    rw [hA0] at h
+    have hA2 : A.indicator (X+y-Y) = 0 := by
+      convert s.a1 _ s.hy using 2
+    rw [hA2] at h
+    have hB0 : B.indicator (X+y-x) = 0 := by
+      convert s.b0 _ s.hX using 2; omega
+    rw [hB0] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (x+n-X) * A.weight X + (B.indicator (x+n-m) * A.weight m + (A.indicator (x+n-Y) * (1-A.weight X) + (A.weight x * B.weight n + (-1)))) = 0
+    have h := s.equation s.hx s.hn
+    rw [show B.coeff (x+n-x) = B.weight n from by rw [show x+n-x = n by omega,Die.coeff_light s.hn]] at h
+    rw [s.unif.swap.coeff (x+n-m) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [s.unif.swap.coeff (x+n-X) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    have hA0 : A.indicator (x+n-y) = 0 := by
+      convert s.a0 _ s.hn using 2
+    rw [hA0] at h
+    have hA1 : A.indicator (x+n-n) = 0 := by
+      convert Die.indicator_light s.hx using 2; omega
+    rw [hA1] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (m+y-X) * A.weight X + (A.indicator (m+y-Y) * (1-A.weight X) + (A.indicator (m+y-n) * B.weight n + (A.weight m * (1-A.weight x) + (-1)))) = 0
+    have h := s.equation s.hm s.hy
+    rw [s.unif.swap.coeff (m+y-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (m+y-m) = B.weight y from by rw [show m+y-m = y by omega,Die.coeff_light s.hy]] at h
+    rw [s.unif.swap.coeff (m+y-X) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    have hA0 : A.indicator (m+y-y) = 0 := by
+      convert Die.indicator_light s.hm using 2; omega
+    rw [hA0] at h
+    have hB0 : B.indicator (m+y-x) = 0 := by
+      convert s.b0 _ s.hm using 2; omega
+    rw [hB0] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (m+Y-x) * A.weight x + (A.indicator (m+Y-n) * B.weight n + (A.indicator (m+Y-y) * (1-A.weight x) + (A.weight m * (1-A.weight X) + (-1)))) = 0
+    have h := s.equation s.hm s.hY
+    rw [s.unif.swap.coeff (m+Y-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (m+Y-m) = B.weight Y from by rw [show m+Y-m = Y by omega,Die.coeff_light s.hY]] at h
+    rw [s.unif.swap.coeff (m+Y-X) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    have hA2 : A.indicator (m+Y-Y) = 0 := by
+      convert Die.indicator_light s.hm using 2; omega
+    rw [hA2] at h
+    have hB2 : B.indicator (m+Y-X) = 0 := by
+      convert s.b1 _ s.hm using 2; omega
+    rw [hB2] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (X+n-m) * A.weight m + (B.indicator (X+n-x) * A.weight x + (A.indicator (X+n-y) * (1-A.weight x) + (A.weight X * B.weight n + (-1)))) = 0
+    have h := s.equation s.hX s.hn
+    rw [s.unif.swap.coeff (X+n-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [s.unif.swap.coeff (X+n-m) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (X+n-X) = B.weight n from by rw [show X+n-X = n by omega,Die.coeff_light s.hn]] at h
+    have hA1 : A.indicator (X+n-n) = 0 := by
+      convert Die.indicator_light s.hX using 2; omega
+    rw [hA1] at h
+    have hA2 : A.indicator (X+n-Y) = 0 := by
+      convert s.a1 _ s.hn using 2
+    rw [hA2] at h
+    rw [wl,wr] at h
+    linarith only [h]
+
+end Three
+end Letac.Grid

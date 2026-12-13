@@ -1,0 +1,20 @@
+{
+  "challenge_module": "LetacChallenge",
+  "solution_module": "LetacSolution",
+  "theorem_names": [
+    "Letac.seven_lighter",
+    "Letac.one_lighter",
+    "Letac.existence",
+    "Letac.uniqueness",
+    "Letac.twelve_labels",
+    "Letac.common_probability",
+    "Letac.position_splits",
+    "Letac.single_splits"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

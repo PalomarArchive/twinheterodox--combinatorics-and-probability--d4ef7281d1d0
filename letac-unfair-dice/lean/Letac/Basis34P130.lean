@@ -1,0 +1,126 @@
+module
+
+public import Letac.Layouts
+public import Letac.Mass34P130
+
+@[expose] public section
+noncomputable section
+namespace Letac.Wide
+open Finset Grid
+
+namespace ThreeFour
+variable {A B : Die} {x m X y n r Y : ℤ} (s : ThreeFour A B x m X y n r Y)
+include s
+
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 4096
+
+
+set_option linter.unusedVariables false in
+theorem case130
+    (e0 : x+n ≠ m+y)
+    (e1 : x+r ≠ m+y)
+    (e2 : x+Y ≠ m+y)
+    (e3 : x+r ≠ m+n)
+    (e4 : x+Y ≠ m+n)
+    (e5 : x+Y ≠ m+r)
+    (e6 : x+n = X+y)
+    (e7 : x+r ≠ X+y)
+    (e8 : x+r ≠ X+n)
+    (e9 : x+Y ≠ X+n)
+    (e10 : x+Y = X+r)
+    (e11 : m+n ≠ X+y)
+    (e12 : m+r ≠ X+y)
+    (e13 : m+Y ≠ X+y)
+    (e14 : m+r = X+n)
+    (e15 : m+Y ≠ X+n)
+    (e16 : m+Y ≠ X+r)
+    : False := by
+  have lxm := s.xm
+  have lmX := s.mX
+  have lyn := s.yn
+  have lnr := s.nr
+  have lrY := s.rY
+  have spans := s.spans
+  have wl : B.weight y = 1-A.weight x := by linarith only [s.left]
+  have wr : B.weight Y = 1-A.weight X := by linarith only [s.right]
+  apply w34p130 s.data (flags A B x m X y n r Y) (fun i ↦ bits _ _ _ _ _ _ _ _ _ i)
+  · intro vs hvs
+    simp only [w34p130rules,List.mem_cons,List.not_mem_nil,or_false] at hvs
+    rcases hvs with rfl
+    · intro h
+      have h0 : B.indicator (x+n-m) = 1 := h 24 (by decide)
+      have h1 : A.indicator (m+r-y) = 1 := h 84 (by decide)
+      exact Grid.separate s.unif s.hx s.hY (by omega) h1 h0
+  · change B.indicator (x+n-m) * A.weight m + (A.weight X * (1-A.weight x) + (A.weight x * B.weight n + (-1))) = 0
+    have h := s.equation s.hx s.hn
+    rw [show B.coeff (x+n-x) = B.weight n from by rw [show x+n-x = n by omega,Die.coeff_light s.hn]] at h
+    rw [s.unif.swap.coeff (x+n-m) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (x+n-X) = B.weight y from by rw [show x+n-X = y by omega,Die.coeff_light s.hy]] at h
+    have hA0 : A.indicator (x+n-y) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (Die.indicator_light s.hX)
+      omega
+    rw [hA0] at h
+    have hA1 : A.indicator (x+n-n) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (Die.indicator_light s.hx)
+      omega
+    rw [hA1] at h
+    have hA2 : A.indicator (x+n-r) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (s.a1 _ s.hn)
+      omega
+    rw [hA2] at h
+    have hA3 : A.indicator (x+n-Y) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (s.a1 _ s.hy)
+      omega
+    rw [hA3] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (x+Y-m) * A.weight m + (A.weight X * B.weight r + (A.weight x * (1-A.weight X) + (-1))) = 0
+    have h := s.equation s.hx s.hY
+    rw [show B.coeff (x+Y-x) = B.weight Y from by rw [show x+Y-x = Y by omega,Die.coeff_light s.hY]] at h
+    rw [s.unif.swap.coeff (x+Y-m) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (x+Y-X) = B.weight r from by rw [show x+Y-X = r by omega,Die.coeff_light s.hr]] at h
+    have hA0 : A.indicator (x+Y-y) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (s.a0 _ s.hY)
+      omega
+    rw [hA0] at h
+    have hA1 : A.indicator (x+Y-n) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (s.a0 _ s.hr)
+      omega
+    rw [hA1] at h
+    have hA2 : A.indicator (x+Y-r) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (Die.indicator_light s.hX)
+      omega
+    rw [hA2] at h
+    have hA3 : A.indicator (x+Y-Y) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (Die.indicator_light s.hx)
+      omega
+    rw [hA3] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change A.indicator (m+r-y) * (1-A.weight x) + (A.weight X * B.weight n + (A.weight m * B.weight r + (-1))) = 0
+    have h := s.equation s.hm s.hr
+    rw [s.unif.swap.coeff (m+r-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (m+r-m) = B.weight r from by rw [show m+r-m = r by omega,Die.coeff_light s.hr]] at h
+    rw [show B.coeff (m+r-X) = B.weight n from by rw [show m+r-X = n by omega,Die.coeff_light s.hn]] at h
+    have hA1 : A.indicator (m+r-n) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (Die.indicator_light s.hX)
+      omega
+    rw [hA1] at h
+    have hA2 : A.indicator (m+r-r) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (Die.indicator_light s.hm)
+      omega
+    rw [hA2] at h
+    have hA3 : A.indicator (m+r-Y) = 0 := by
+      refine Eq.trans (congrArg A.indicator ?_) (s.a1 _ s.hn)
+      omega
+    rw [hA3] at h
+    have hB0 : B.indicator (m+r-x) = 0 := by
+      refine Eq.trans (congrArg B.indicator ?_) (s.b1 _ s.hm)
+      omega
+    rw [hB0] at h
+    rw [wl,wr] at h
+    linarith only [h]
+
+end ThreeFour
+end Letac.Wide

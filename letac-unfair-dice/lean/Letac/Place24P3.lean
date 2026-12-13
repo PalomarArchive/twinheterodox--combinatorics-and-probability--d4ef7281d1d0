@@ -1,0 +1,110 @@
+module
+
+public import Letac.TwoFour
+public import Letac.Check24P3
+
+@[expose] public section
+noncomputable section
+namespace Letac.Grid
+open Finset
+
+namespace TwoFour
+variable {A B : Die} {x X y n r Y : ℤ} (s : TwoFour A B x X y n r Y)
+include s
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 4096
+
+
+set_option linter.unusedVariables false in
+theorem case3
+    (e0 : x+n ≠ X+y)
+    (e1 : x+r ≠ X+y)
+    (e2 : x+r = X+n)
+    (e3 : x+Y ≠ X+n)
+    (e4 : x+Y ≠ X+r)
+    : False := by
+  have lxX := s.xX
+  have lyn := s.yn
+  have lnr := s.nr
+  have lrY := s.rY
+  have spans := s.spans
+  have wl : B.weight y = 1-A.weight x := by linarith only [s.left]
+  have wr : B.weight Y = 1-A.weight X := by linarith only [s.right]
+  apply g24p3 s.data (flags A B x X y n r Y) (fun i ↦ bits _ _ _ _ _ _ _ _ i)
+  · simp [Ban,g24p3rules]
+  · change A.weight X * B.weight n + (A.weight x * B.weight r + (-1)) = 0
+    have h := s.equation s.hx s.hr
+    rw [show B.coeff (x+r-x) = B.weight r from by rw [show x+r-x = r by omega,Die.coeff_light s.hr]] at h
+    rw [show B.coeff (x+r-X) = B.weight n from by rw [show x+r-X = n by omega,Die.coeff_light s.hn]] at h
+    have hA0 : A.indicator (x+r-y) = 0 := by
+      convert s.a0 _ s.hr using 2
+    rw [hA0] at h
+    have hA1 : A.indicator (x+r-n) = 0 := by
+      convert Die.indicator_light s.hX using 2; omega
+    rw [hA1] at h
+    have hA2 : A.indicator (x+r-r) = 0 := by
+      convert Die.indicator_light s.hx using 2; omega
+    rw [hA2] at h
+    have hA3 : A.indicator (x+r-Y) = 0 := by
+      convert s.a1 _ s.hn using 2; omega
+    rw [hA3] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change A.indicator (x+Y-r) * B.weight r + (A.indicator (x+Y-n) * B.weight n + (A.weight x * (1-A.weight X) + (-1))) = 0
+    have h := s.equation s.hx s.hY
+    rw [show B.coeff (x+Y-x) = B.weight Y from by rw [show x+Y-x = Y by omega,Die.coeff_light s.hY]] at h
+    rw [s.unif.swap.coeff (x+Y-X) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    have hA0 : A.indicator (x+Y-y) = 0 := by
+      convert s.a0 _ s.hY using 2
+    rw [hA0] at h
+    have hA3 : A.indicator (x+Y-Y) = 0 := by
+      convert Die.indicator_light s.hx using 2; omega
+    rw [hA3] at h
+    have hB1 : B.indicator (x+Y-X) = 0 := by
+      convert s.b1 _ s.hx using 2; omega
+    rw [hB1] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change A.indicator (X+y-r) * B.weight r + (A.indicator (X+y-n) * B.weight n + (A.weight X * (1-A.weight x) + (-1))) = 0
+    have h := s.equation s.hX s.hy
+    rw [s.unif.swap.coeff (X+y-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (X+y-X) = B.weight y from by rw [show X+y-X = y by omega,Die.coeff_light s.hy]] at h
+    have hA0 : A.indicator (X+y-y) = 0 := by
+      convert Die.indicator_light s.hX using 2; omega
+    rw [hA0] at h
+    have hA3 : A.indicator (X+y-Y) = 0 := by
+      convert s.a1 _ s.hy using 2
+    rw [hA3] at h
+    have hB0 : B.indicator (X+y-x) = 0 := by
+      convert s.b0 _ s.hX using 2; omega
+    rw [hB0] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (x+n-X) * A.weight X + (A.indicator (x+n-Y) * (1-A.weight X) + (A.indicator (x+n-r) * B.weight r + (A.weight x * B.weight n + (-1)))) = 0
+    have h := s.equation s.hx s.hn
+    rw [show B.coeff (x+n-x) = B.weight n from by rw [show x+n-x = n by omega,Die.coeff_light s.hn]] at h
+    rw [s.unif.swap.coeff (x+n-X) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    have hA0 : A.indicator (x+n-y) = 0 := by
+      convert s.a0 _ s.hn using 2
+    rw [hA0] at h
+    have hA1 : A.indicator (x+n-n) = 0 := by
+      convert Die.indicator_light s.hx using 2; omega
+    rw [hA1] at h
+    rw [wl,wr] at h
+    linarith only [h]
+  · change B.indicator (X+r-x) * A.weight x + (A.indicator (X+r-n) * B.weight n + (A.indicator (X+r-y) * (1-A.weight x) + (A.weight X * B.weight r + (-1)))) = 0
+    have h := s.equation s.hX s.hr
+    rw [s.unif.swap.coeff (X+r-x) (by rw [s.bl];simp only [mem_insert,mem_singleton];omega)] at h
+    rw [show B.coeff (X+r-X) = B.weight r from by rw [show X+r-X = r by omega,Die.coeff_light s.hr]] at h
+    have hA2 : A.indicator (X+r-r) = 0 := by
+      convert Die.indicator_light s.hX using 2; omega
+    rw [hA2] at h
+    have hA3 : A.indicator (X+r-Y) = 0 := by
+      convert s.a1 _ s.hr using 2
+    rw [hA3] at h
+    rw [wl,wr] at h
+    linarith only [h]
+
+end TwoFour
+end Letac.Grid
