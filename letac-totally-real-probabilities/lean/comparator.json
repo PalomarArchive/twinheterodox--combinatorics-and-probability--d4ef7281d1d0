@@ -1,0 +1,21 @@
+{
+  "challenge_module": "LetacRealChallenge",
+  "solution_module": "LetacRealSolution",
+  "theorem_names": [
+    "Letac.totally_real_fair",
+    "Letac.golden_exclusion",
+    "Letac.four_submaximal",
+    "Letac.difference_count",
+    "Letac.weighted_identity",
+    "Letac.probability_algebraic",
+    "Letac.real_differences",
+    "Letac.progression_bound",
+    "Letac.progression_fair"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

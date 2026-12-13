@@ -1,0 +1,27 @@
+name = "letac-totally-real-probabilities"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LetacReal"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "letac-probability-values"
+path = "../../letac-probability-values/lean"
+
+[[lean_lib]]
+name = "LetacReal"
+
+[[lean_lib]]
+name = "LetacRealSolution"
+
+[[lean_lib]]
+name = "LetacRealChallenge"

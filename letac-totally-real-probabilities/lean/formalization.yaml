@@ -1,0 +1,168 @@
+version: v0.4
+project:
+  name: Letac’s dice conjecture holds if either die has totally real probabilities
+  description: For independent finite integer-valued dice with uniform attainable sums, totally
+    real probabilities on one die force both dice to be fair. The proof excludes the golden-ratio
+    weights, proves that an unfair pair would have more differences than sums and gives a sufficient
+    arithmetic progression condition for fairness.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.PR
+  - math.CO
+  - math.NT
+  msc2020:
+  - 60E05
+  - 11B13
+sources:
+- title: Letac’s dice conjecture holds if either die has totally real probabilities
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00827v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: If two unfair dice give equally likely sums, one die must assign at least three different
+    probabilities to its numbers
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00755v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Integrality of weights and the degree and golden-ratio results for one lighter label
+    are used in the proof.
+- title: Any counterexample to Letac's dice conjecture has at least eight labels of submaximal
+    probability
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00708v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Provides the underlying dice model, normalization and endpoint arguments.
+- title: 'Green’s Problem 28: The (1,5) Case and Restrictions on Fractional Coefficients'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24767613
+  type: paper
+  relationship: background
+  note: Integrality and the first fractional label argument provide the arithmetic and endpoint
+    background.
+- title: Structural results on the unfair 0–1 polynomial conjecture
+  authors:
+  - E. Hasanbegović
+  id: https://arxiv.org/abs/2611.14596v1
+  type: paper
+  relationship: background
+  note: The final endpoint obstruction in the difference count is related to the symmetric-support
+    argument.
+- title: Additive Combinatorics
+  authors:
+  - T. Tao
+  - V. Vu
+  id: https://doi.org/10.1017/CBO9780511755149
+  type: book
+  relationship: background
+  note: Weighted additive energy. The finite crossing identity is proved directly.
+- title: Progress on the unfair 0–1-polynomials conjecture using linear recurrences and numerical
+    analysis
+  authors:
+  - L. Ghidelli
+  id: https://arxiv.org/abs/2209.09843v1
+  type: paper
+  relationship: background
+  note: The polynomial model underlying integrality of the weights.
+related_formalizations:
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean
+  relationship: builds-on
+  note: Imports the results on integrality, weight ranges, difference fibers and the three-weight
+    classification. The proof uses LetacValues.Half, Spread, Three and Golden.
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/76c2a3de982a53259be479b6f7488faf4b618bf5/letac-unfair-dice/lean
+  relationship: builds-on
+  note: Reuses the definitions of independent dice and uniform attainable sums from Letac.Basic
+    as well as normalization, uniqueness and endpoint lemmas through the preceding project.
+status:
+  scope: Nine unconditional targets cover Theorem 1, both parts of Corollary 2, Theorem 3 and
+    both assertions of Proposition 4, the weighted energy identity, algebraicity of probabilities
+    and the sufficient condition on difference masses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Three Codex sessions developed and checked the arguments, drafted the manuscript
+      and wrote the verification program under human direction. Separate audits reviewed the
+      mathematics and exposition. See https://hexagonmath.org/2612.00827v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex wrote and verified the Lean proof locally with Mathlib. The paper enumeration
+      was replayed independently. No finite enumeration is used as a proof input.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: A die has finite nonempty integer support with normalized positive probabilities.
+    The definition of totally real uses every complex root of the rational minimal polynomial.
+    The second set of weights is recovered recursively from the normalized sums. The progression
+    argument counts consecutive pairs directly. The golden-ratio exclusion needs no assumption
+    on the second die. The discussion of consecutive sums and the illustrative cubic example
+    are outside the targets. Only the independent Challenge has placeholders.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: Letac
+  statements:
+  - source: Theorem 1, totally real probabilities on either die
+    lean: Letac.totally_real_fair
+    module: LetacRealSolution
+    status: proved
+  - source: Corollary 2, exclusion of the golden-ratio weights
+    lean: Letac.golden_exclusion
+    module: LetacRealSolution
+    status: proved
+  - source: Corollary 2, four distinct submaximal weights
+    lean: Letac.four_submaximal
+    module: LetacRealSolution
+    status: proved
+  - source: Theorem 3, more differences than sums
+    lean: Letac.difference_count
+    module: LetacRealSolution
+    status: proved
+  - source: Section 2, total mass and weighted energy
+    lean: Letac.weighted_identity
+    module: LetacRealSolution
+    status: proved
+  - source: Section 3, algebraicity of the probabilities
+    lean: Letac.probability_algebraic
+    module: LetacRealSolution
+    status: proved
+  - source: Section 3, totally real difference masses
+    lean: Letac.real_differences
+    module: LetacRealSolution
+    status: proved
+  - source: Proposition 4, progression inequality
+    lean: Letac.progression_bound
+    module: LetacRealSolution
+    status: proved
+  - source: Proposition 4, fairness
+    lean: Letac.progression_fair
+    module: LetacRealSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
