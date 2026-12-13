@@ -35,8 +35,7 @@ prove that equally likely sums require the second die to have at least three
 distinct probabilities below its maximum. With exactly three, we show that
 the probabilities, expressed as fractions of each die's own maximum, form
 the set \(\{1,a\}\) on the first die and \(\{1,a,a^2,a^3\}\) on the second,
-where \(a\) is the reciprocal of the golden ratio. Whether such dice exist
-remains open. We also prove the conjecture when at most two
+where \(a\) is the reciprocal of the golden ratio. This work left the existence of such dice open. We also prove the conjecture when at most two
 label pairs give each sum and there are at least as many distinct sums as
 differences.
 \end{abstract}
@@ -99,8 +98,8 @@ For example, three labels with probabilities \(2/5,2/5,1/5\) have weights
 four distinct probabilities, we show that the weights must form the set
 \(\{1,a\}\) on the first die
 and \(\{1,a,a^2,a^3\}\) on the second, where \(a=1/\varphi\) and
-\(\varphi=(1+\sqrt5)/2\) is the golden ratio. Whether any choice of
-integer labels with these weights gives equally likely sums remains open.
+\(\varphi=(1+\sqrt5)/2\) is the golden ratio. The original version left open whether any
+integer labels with these weights give equally likely sums.
 In general, the lower bound also depends on the algebraic degree of the
 first die's smaller weight.
 
@@ -243,5 +242,18 @@ This contradicts~\eqref{eq:cs} and proves Theorem~\ref{thm:two}.
 \input{paper/one-label}
 \input{paper/three-weights}
 \input{paper/two-representations}
+\section*{Lean}
+The \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean/README.md}{Lean~4 formalization} proves
+Theorems~\ref{thm:two}--\ref{thm:thin}, Lemmas~\ref{lem:cycle}
+and~\ref{lem:twofill}, Propositions~\ref{prop:minimum}
+and~\ref{prop:thinweights}, and the count in~\eqref{eq:difference}.
+The proof of Theorem~\ref{thm:one} uses a coefficient recurrence
+and derives the weight restrictions directly, without assuming the
+trinomial theorem.
+
+The formalization covers the original December~7 results.
+\href{https://hexagonmath.org/2612.00827v1}{Corollary~2 of the subsequent paper}
+later ruled out the golden-ratio weights.
+
 \input{paper/references}
 \end{document}

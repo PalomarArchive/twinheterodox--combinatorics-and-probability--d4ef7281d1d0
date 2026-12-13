@@ -3,7 +3,7 @@
   "output": "output/pdf/letac-probability-values.pdf",
   "date": "2026-12-07",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "command": "make",
+  "command": "make output/pdf/letac-probability-values.pdf",
   "source_date_epoch": 1796644800,
   "pages": 12,
   "pdf_author": "twinheterodox",
@@ -20,11 +20,13 @@
     ]
   },
   "pdf_checks": {
-    "internal_link_annotations": 63,
-    "external_link_annotations": 8,
-    "all_internal_destinations_resolved": true,
-    "all_links_contain_colored_text": "#14568c",
+    "unresolved_references_or_citations": false,
+    "overfull_boxes": false,
+    "internal_link_annotations": 71,
+    "external_link_annotations": 10,
     "embedded_files": 0,
-    "qpdf_check_passed": true
-  }
+    "lean_link_page": 12,
+    "qpdf_structural_check_passed": true
+  },
+  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean/README.md"
 }

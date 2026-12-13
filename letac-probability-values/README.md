@@ -15,12 +15,19 @@ second die (Theorem 2). With exactly three, we show that the relative
 weights are {1, a} on the first die and {1, a, a², a³} on the second,
 where a is the reciprocal of the golden ratio. We divide each probability
 by the largest on its own die, so the most likely labels have weight 1.
-Whether such dice
-can give equally likely sums remains open.
+[Corollary 2 of the subsequent paper](https://hexagonmath.org/2612.00827v1) rules out these weights, so at least four distinct probabilities below the maximum are necessary.
 
 Suppose at most two pairs of labels give each total. If all attainable
 totals are equally likely and at least one die is unfair, we prove that
 the labels give more distinct differences than sums (Theorem 3).
+
+## Lean formalization
+
+[Hexagon 2612.00755v1](https://hexagonmath.org/2612.00755v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean/README.md) · [Ten statements](lean/LetacValuesChallenge.lean)
+
+Lean proves Theorems 1–3, Lemmas 4–5 and Propositions 6–7. It also verifies integrality of the weights and the exact count of differences with three representations. The [build guide](lean/README.md) explains how to check the proofs.
+
+## Reproduce the computations
 
 Build from this directory with `make`. The [`Makefile`](Makefile) uses pdfLaTeX with
 Latin Modern, AMS packages, microtype, mathtools, geometry, booktabs and
