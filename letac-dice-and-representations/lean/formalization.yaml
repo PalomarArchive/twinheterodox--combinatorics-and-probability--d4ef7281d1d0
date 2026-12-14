@@ -58,17 +58,23 @@ sources:
 - title: A proof attempt on the unfair-dice conjecture
   authors:
   - C. D. Long
-  id: https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/coefficient_fields.md
+  id: https://github.com/octonion/unfair_dice/blob/30e4820264521cabf5d4cfea66468ea2688d92fb/research/arithmetic/coefficient_fields.md
   type: paper
-  relationship: background
-  note: The coefficient field and the span of the weights motivate the class-product calculation.
+  relationship: adapts
+  note: Long’s Section 3 gives the coefficient span for a first die with two weights. Theorem
+    4 here allows a rational span of dimension at most two and counts independent quadratic
+    relations between class products. The finite argument uses formal division. Long also excludes
+    the (3,3) and (4,4) cases without a representation cap. The (4,3) exclusion here assumes
+    that cap.
 - title: 'Two unfair-dice papers: comparison and further deductions'
   authors:
   - C. D. Long
-  id: https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/two_papers.md
+  id: https://github.com/octonion/unfair_dice/blob/30e4820264521cabf5d4cfea66468ea2688d92fb/research/arithmetic/two_papers.md
   type: paper
   relationship: background
-  note: Background on excluding low degree.
+  note: Section 3 gives the totally real obstruction. Section 5 treats up to three probabilities
+    on the first die with two representations per sum. Theorem 1 here permits three representations
+    with respective probability counts at most two and four.
 - title: 'The unfair 0–1 polynomial conjecture (MathOverflow 339137): an iterated support-cut
     criterion'
   authors:
@@ -111,8 +117,13 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Codex sessions developed the arguments, manuscript and verification programs
-      under human direction. Separate checks covered the written proof, finite certificates
-      and exposition. See https://hexagonmath.org/2612.01146v1#provenance
+      under human direction. See https://hexagonmath.org/2612.01146v1
+  - method: other
+    models: []
+    tool_setup: An independent Codex audit supplied nine cubic and 74 quartic crossing certificates.
+      A final independent checker verified 150 tables with 149 certificates and reproduced 123
+      exclusions. These are manuscript checks. The Lean fairness proof uses a larger candidate
+      set and a separate Fourier argument. https://github.com/twinheterodox/combinatorics-and-probability/blob/94c8cb1a29983af07ba14850dbbd72506731a726/letac-dice-and-representations/review/verification.txt
   - method: agent
     models: []
     framework: OpenAI Codex
@@ -120,8 +131,8 @@ automation:
       and constructed integer certificates. Lean verifies case coverage for the fairness theorem
       and checks the certificates by kernel reduction.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The
+    final entry describes the later Lean formalization.
 fidelity:
   divergences: Rational linear maps replace conjugate evaluations in the two-roll and class-product
     arguments. Symmetric matrices represent quadratic forms. Label shifts allow arbitrary integer
