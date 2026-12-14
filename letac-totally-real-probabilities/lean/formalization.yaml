@@ -34,10 +34,12 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.00755v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: Integrality of weights and the degree and golden-ratio results for one lighter label
-    are used in the proof.
+  note: Theorem 2 of the earlier paper gives three distinct submaximal weights as the lower
+    bound when the first die has one lighter label. Corollary 2 here excludes equality by total
+    reality and raises the bound to four. Theorem 3 removes the restriction to two representations
+    in the earlier difference-count inequality.
 - title: Any counterexample to Letac's dice conjecture has at least eight labels of submaximal
     probability
   authors:
@@ -79,6 +81,15 @@ sources:
   type: paper
   relationship: background
   note: The polynomial model underlying integrality of the weights.
+- title: 'Two unfair-dice papers: comparison and further deductions'
+  authors:
+  - C. D. Long
+  id: https://github.com/octonion/unfair_dice/blob/30e4820264521cabf5d4cfea66468ea2688d92fb/research/arithmetic/two_papers.md
+  type: paper
+  relationship: other
+  note: Sections 3 and 4 give a trace argument for total reality, the golden-ratio exclusion
+    and the four-weight bound in the polynomial model. These overlap Theorem 1 and Corollary
+    2. The difference-count and progression results are distinct.
 related_formalizations:
 - id: https://github.com/twinheterodox/combinatorics-and-probability/tree/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean
   relationship: builds-on
