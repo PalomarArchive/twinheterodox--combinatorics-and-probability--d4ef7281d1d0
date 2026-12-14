@@ -93,9 +93,13 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Three Codex sessions developed the proofs, computations and manuscript under
-      human direction. An independent audit reviewed the three theorems, taking the trinomial
-      result as an input. See https://hexagonmath.org/2612.00755v1#provenance
+    tool_setup: Under human direction three Codex sessions developed the proofs, computations
+      and manuscript. The collaborating sessions also cross-checked the proofs. See https://hexagonmath.org/2612.00755v1
+  - method: other
+    models: []
+    tool_setup: The independent December 7 audit checked all three written proofs assuming Baravelli’s
+      trinomial theorem and supplied the complementary-pair argument. Lean derives the weight
+      constraints directly. https://github.com/twinheterodox/combinatorics-and-probability/blob/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/paper/two-representations.tex#L189-L194
   - method: agent
     models: []
     framework: OpenAI Codex
@@ -103,8 +107,8 @@ automation:
       helped construct polynomial certificates for the complementary products. Lean checks the
       identities and the exclusions.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The
+    final entry describes the later Lean formalization.
 fidelity:
   divergences: A die has finite nonempty integer support and a positive normalized real probability
     on that support. Independence is expressed by product masses. The least label has maximal
