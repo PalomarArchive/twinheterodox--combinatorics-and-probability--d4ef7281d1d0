@@ -33,26 +33,27 @@ sources:
   - Y. Yu
   id: https://doi.org/10.5281/zenodo.24741281
   type: paper
-  relationship: background
-  note: The bound through five lighter labels. The Lean proof includes these cases.
+  relationship: adapts
+  note: Theorem 1 of the cited paper proves fairness with at most five submaximal labels across
+    both dice. The present bound raises five to seven.
 - title: 'Green’s Problem 28: The (1,5) Case and Restrictions on Fractional Coefficients'
   authors:
   - Y. Yu
   id: https://doi.org/10.5281/zenodo.24767613
   type: paper
-  relationship: background
-  note: Endpoint restrictions and the earlier exclusion of one plus five. These arguments are
-    proved within the project.
+  relationship: adapts
+  note: The earlier theorem excludes a split of one and five lighter labels. With one lighter
+    label the new result requires at least eight on the other die. The project proves the endpoint
+    restrictions it uses.
 - title: If two unfair dice give equally likely sums, one die must assign at least three different
     probabilities to its numbers
   authors:
   - twinheterodox
   id: https://hexagonmath.org/2612.00755v1
   type: paper
-  relationship: background
-  note: The later paper supplies the common-probability argument and the least non-initial
-    unit argument. Here a finite correlation identity gives the estimate for two probability
-    values.
+  relationship: other
+  note: The later paper supplies the common-probability and least non-initial unit arguments.
+    The Lean proof uses a finite correlation identity for the two-probability case.
 related_formalizations: []
 status:
   scope: Eight unconditional targets cover both main theorems, existence and uniqueness for
