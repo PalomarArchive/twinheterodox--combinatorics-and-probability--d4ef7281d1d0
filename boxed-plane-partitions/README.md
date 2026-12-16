@@ -12,9 +12,9 @@ For every box, the paper also gives the minimum number of generators. It is the 
 
 ## Lean formalization
 
-[Hexagon 2611.00730v1](https://hexagonmath.org/2611.00730v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/190074fa88d370f08ce92fdf6c6213527004ef77/boxed-plane-partitions/lean/README.md) · [Exact statements](lean/TilingBoxesChallenge.lean)
+[Hexagon 2611.00730v1](https://hexagonmath.org/2611.00730v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/7c68dae4501b9ec18800ba436a1261a062f05223/boxed-plane-partitions/lean/README.md) · [Exact statements](lean/TilingBoxesChallenge.lean)
 
-The formalization proves the cyclicity classification and the minimum number of generators using the ordinary Carlitz presentation. It also checks the exceptional group of order 105, the dual rank formula and the cleared MacMahon product. The [Lean guide](lean/README.md) describes the proof and its scope.
+The [Lean guide](lean/README.md) connects the triangle presentation to the Carlitz matrix and covers cyclicity, the minimum number of generators and all weighted Smith factors over rational Laurent polynomials. The proofs also give the integer minor and exponent bounds, the primary decomposition at primes with at most two active indices, and the integral interval ideal.
 
 ## Reproduce the computations
 
