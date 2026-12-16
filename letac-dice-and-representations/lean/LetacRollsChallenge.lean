@@ -319,3 +319,83 @@ theorem first_fraction (A B : Die) (h : uniform A B) (ha : A.light.Nonempty) (hb
 
 end Rolls
 end Letac
+
+namespace Letac.Rolls
+
+/-- Low-to-high integer coefficients. Only shift the first four positions. -/
+structure Expr where
+  k : ℤ
+  l : ℤ
+  m : ℤ
+  n : ℤ
+  o : ℤ
+deriving DecidableEq
+
+namespace Expr
+def zero : Expr := ⟨0,0,0,0,0⟩
+def unit : Expr := ⟨1,0,0,0,0⟩
+def var : Expr := ⟨0,1,0,0,0⟩
+def comp : Expr := ⟨1,-1,0,0,0⟩
+def times (p : Expr) : Expr := ⟨0,p.k,p.l,p.m,p.n⟩
+def plus (p q : Expr) : Expr := ⟨p.k+q.k,p.l+q.l,p.m+q.m,p.n+q.n,p.o+q.o⟩
+def minus (p q : Expr) : Expr := ⟨p.k-q.k,p.l-q.l,p.m-q.m,p.n-q.n,p.o-q.o⟩
+def rest (p q : Expr) := (unit.minus p).minus q
+
+noncomputable def atReal (a : ℝ) (p : Expr) :=
+  (p.k:ℝ) + p.l*a + p.m*a^2 + p.n*a^3 + p.o*a^4
+
+def prior := [zero,var,comp,comp.times]
+def later (c : Expr) := [zero,var,comp,comp.times,c,c.times]
+def options (s t : List Expr) := s.flatMap (fun p ↦ t.map (rest p))
+end Expr
+
+def free (a : ℝ) := ∀ r s t : ℚ, (r:ℝ) + s*a + t*a^2 = 0 → r=0 ∧ s=0 ∧ t=0
+
+def cubic (m : Triple) : Expr := ⟨m.1,m.2.1,m.2.2,1,0⟩
+def quadratic (v : Triple) : Expr := ⟨v.1,v.2.1,v.2.2,0,0⟩
+
+namespace Tables
+open Expr
+
+def disc (p : Expr) : ℤ := p.m^2*p.l^2-4*p.l^3-4*p.m^3*p.k-27*p.k^2+18*p.m*p.l*p.k
+
+/-- Pad a one-term row with zero. Both summands can be chosen freely. -/
+def next (L known : List Expr) :=
+  ((options L L).filter fun q ↦ decide (q ∉ zero :: unit :: known)).dedup
+
+def drawings : List (Expr × Expr) :=
+  (next prior [comp]).flatMap fun c ↦ (next (later c) [comp,c]).map fun d ↦ (c,d)
+
+/-- At most three terms, listed in nondecreasing order of their positions
+in the alphabet. Each tail includes its first element, so repeats are allowed. -/
+def residuals (c d : Expr) : List Expr :=
+  [zero,comp,c,d,var,comp.times,c.times,d.times].tails.flatMap fun
+    | [] => []
+    | x::xs => (x::xs).tails.flatMap fun
+      | [] => []
+      | y::ys => (y::ys).map fun z ↦ (rest x y).minus z
+
+def swapCD (x : Palette) : Palette := (x.1,x.2.2,x.2.1)
+
+/-- A monic integer cubic with independent powers, a negative discriminant
+and a real root between zero and one. One nonzero residual must vanish
+there. The two displayed quadratic representatives have the proposed values. -/
+def ordered (x : Palette) : Prop :=
+  ∃ c d g a, (c,d) ∈ drawings ∧ g ∈ residuals c d ∧ g ≠ zero ∧ atReal a g = 0 ∧
+    free a ∧ disc (cubic x.1) < 0 ∧ atReal a (cubic x.1) = 0 ∧ 0 < a ∧ a < 1 ∧
+    atReal a c ∈ Set.Ioo (0:ℝ) 1 ∧ atReal a d ∈ Set.Ioo (0:ℝ) 1 ∧
+    atReal a c ≠ 1-a ∧ atReal a d ≠ 1-a ∧ atReal a c ≠ atReal a d ∧
+    atReal a (quadratic x.2.1) = atReal a c ∧ atReal a (quadratic x.2.2) = atReal a d
+
+def admissible (x : Palette) := ordered x ∨ ordered (swapCD x)
+
+end Tables
+
+theorem drawing_count :
+    (Tables.next Expr.prior [Expr.comp]).length = 7 ∧ Tables.drawings.length = 106 := by sorry
+
+theorem admissible_tables :
+    (∀ x : Palette, Tables.admissible x ↔ x ∈ catalog ∨ Tables.swapCD x ∈ catalog) ∧
+    (∀ x ∈ catalog, Tables.swapCD x ∉ catalog) := by sorry
+
+end Letac.Rolls

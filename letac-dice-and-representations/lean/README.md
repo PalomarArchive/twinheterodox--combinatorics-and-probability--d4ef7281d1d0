@@ -8,7 +8,7 @@ Take two independent dice with finite integer supports. Suppose their attainable
 
 ## Statements
 
-The nine targets in the [Comparator configuration](comparator.json) are in the namespace `Letac.Rolls`.
+The eleven targets in the [Comparator configuration](comparator.json) are in the namespace `Letac.Rolls`.
 
 | Paper | Lean targets | Proof |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ The nine targets in the [Comparator configuration](comparator.json) are in the n
 | Theorem 2 | `second_pair`, `rational_ratio` | [Unordered pairs in two rolls](LetacRolls/Double.lean) |
 | Lemma 3 | `normalization`, `first_fraction` | [Common coefficient field and first fractional weights](LetacRolls/Normalization.lean) |
 | Theorem 4 | `product_relations`, `independence_test` | [Quadratic relations](LetacRolls/Products.lean) and [fairness](LetacRolls/Independent.lean) |
+| Before Proposition 5 | `drawing_count` | Seven first choices and 106 ordered pairs of weight expressions |
+| Proposition 5 | `admissible_tables` | [All admissible cubic tables up to exchange](LetacRolls/TableMatch.lean) |
 | Proposition 5 | `cubic_exclusions` | [123 exclusions on the specified list](LetacRolls/PaletteResult.lean) |
 
 A die records its support and the probability of each label. Its normalized weights are the probabilities divided by the probability at the least label. For uniform sums this denominator is a maximum. The two-roll result allows repeated labels. Its uniqueness condition lists both orders of the pair in a finite set, which gives a singleton for a double.
@@ -28,7 +30,9 @@ Theorem 1 has no table or certificate hypothesis. The proof [bounds the possible
 
 For Proposition 5 the [Challenge](LetacRollsChallenge.lean) lists 159 tables. A triple denotes the coefficients of a polynomial in increasing degree. The first triple gives the lower coefficients of a monic cubic with root $a$. The next two give the additional weights alongside $1$ and $1-a$ on the second die. Lean checks that the list has 159 distinct entries and proves that 123 are impossible. This result allows unrestricted sum and difference multiplicities. [Positive integer weights](LetacRolls/Fill.lean) give an exhaustive list of possible rows for each exclusion. The other 36 tables remain undecided by this test.
 
-The paper's [verification programs](../checks/README.md) reconstruct the list from the admissibility conditions. That reconstruction is separate from the Lean statement of Proposition 5. All integer witnesses used by the Lean proofs are checked by kernel reduction.
+### How the list is derived
+
+[`admissible_tables`](LetacRolls/TableMatch.lean) proves that a triple is admissible exactly when it or its exchange occurs in the catalog. No exchanged pair occurs twice. Starting from the 106 ordered pairs, [Generation](LetacRolls/Generation.lean) and [Reading](LetacRolls/Reading.lean) connect vanishing rows to monic cubics with the required real root. The [sign test](LetacRolls/TableSign.lean) uses the norm of a quadratic expression at that root to check inequalities. [AllTables](LetacRolls/AllTables.lean) evaluates the finite cases in batches by kernel reduction. Padding a short row with zero terms includes one empty choice, which cannot vanish. The paper’s [verification programs](../checks/README.md) provide a separate reconstruction.
 
 ## Build and verify
 

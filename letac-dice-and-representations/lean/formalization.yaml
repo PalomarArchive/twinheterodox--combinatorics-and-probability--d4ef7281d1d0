@@ -1,11 +1,10 @@
 version: v0.4
 project:
   name: When unfair dice need at least four ways to make one sum
-  description: Suppose the attainable sums of two independent finite integer-valued dice are
-    equally likely. If their labels carry at most two and four distinct probabilities respectively,
-    then either both dice are fair or some total has at least four representations. Further
-    results concern two rolls of the same die and products of the polynomials of its probability
-    classes.
+  description: Suppose the attainable sums of two independent finite integer-valued dice are equally
+    likely. If their labels carry at most two and four distinct probabilities respectively, then
+    either both dice are fair or some total has at least four representations. Further results
+    concern two rolls of the same die and products of the polynomials of its probability classes.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -62,10 +61,9 @@ sources:
   type: paper
   relationship: adapts
   note: Long’s Section 3 gives the coefficient span for a first die with two weights. Theorem
-    4 here allows a rational span of dimension at most two and counts independent quadratic
-    relations between class products. The finite argument uses formal division. Long also excludes
-    the (3,3) and (4,4) cases without a representation cap. The (4,3) exclusion here assumes
-    that cap.
+    4 here allows a rational span of dimension at most two and counts independent quadratic relations
+    between class products. The finite argument uses formal division. Long also excludes the (3,3)
+    and (4,4) cases without a representation cap. The (4,3) exclusion here assumes that cap.
 - title: 'Two unfair-dice papers: comparison and further deductions'
   authors:
   - C. D. Long
@@ -98,12 +96,13 @@ related_formalizations:
 - id: https://github.com/twinheterodox/combinatorics-and-probability/tree/39f9c7d923ab642d02238c514bf5822fb4f3a9de/letac-probability-values/lean
   relationship: builds-on
   note: Uses the normalized weight sets and arithmetic of weights through LetacReal.
-- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/76c2a3de982a53259be479b6f7488faf4b618bf5/letac-unfair-dice/lean
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/4e193f50d0dc339f79f1a407411ed3337f890a2b/letac-unfair-dice/lean
   relationship: builds-on
   note: Uses the die model, normalization, integrality and endpoint results through LetacValues.
 status:
-  scope: Nine targets cover Theorems 1, 2 and 4, Lemma 3 and the 123 exclusions on the explicit
-    159-entry list in Proposition 5. The three-representation theorem has no table hypothesis.
+  scope: Eleven targets cover Theorems 1, 2 and 4, Lemma 3 and Proposition 5. Lean derives the
+    159 admissible tables up to exchange and the 123 unrestricted exclusions. The three-representation
+    theorem has no table hypothesis.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -116,8 +115,8 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Codex sessions developed the arguments, manuscript and verification programs
-      under human direction. See https://hexagonmath.org/2612.01146v1
+    tool_setup: Codex sessions developed the arguments, manuscript and verification programs under
+      human direction. See https://hexagonmath.org/2612.01146v1
   - method: other
     models: []
     tool_setup: An independent Codex audit supplied nine cubic and 74 quartic crossing certificates.
@@ -129,19 +128,21 @@ automation:
     framework: OpenAI Codex
     tool_setup: Codex wrote Lean proofs locally with Mathlib. Python enumerated candidate data
       and constructed integer certificates. Lean verifies case coverage for the fairness theorem
-      and checks the certificates by kernel reduction.
+      and checks the certificates by kernel reduction. Codex also wrote the list-generation proof.
+      Lean checked the finite batches by kernel reduction and proved the link to the real-root
+      conditions.
   spend_usd: not tracked
-  notes: The first two entries describe the original mathematics and manuscript review. The
-    final entry describes the later Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The final
+    entry describes the later Lean formalization.
 fidelity:
   divergences: Rational linear maps replace conjugate evaluations in the two-roll and class-product
     arguments. Symmetric matrices represent quadratic forms. Label shifts allow arbitrary integer
-    supports. The main theorem uses an enlarged finite set of candidate cases and a separate
-    finite Fourier argument. Proposition 5 takes the paper’s 159 cubic tables as explicit data,
-    verifies distinctness and proves 123 exclusions without a multiplicity bound. The generation
-    of the list from the paper’s admissibility test and the illustrative examples are outside
-    the targets. The remaining 36 tables have no asserted status. Only the independent Challenge
-    has placeholders.
+    supports. The main theorem uses an enlarged finite set of candidate cases and a separate finite
+    Fourier argument. For Proposition 5 Lean pads rows of fewer than three terms by zeros. The
+    all-zero row has a nonvanishing residual. Lean derives both directions of the admissibility
+    test, counts distinct representatives up to exchange and excludes 123 without a multiplicity
+    bound. The test makes no claim about the other 36. Illustrative examples and external program
+    traces are separate. Only the Challenge uses placeholders.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
@@ -183,6 +184,14 @@ alignment:
     status: proved
   - source: Lemma 3, first fractional weights
     lean: Letac.Rolls.first_fraction
+    module: LetacRollsSolution
+    status: proved
+  - source: Enumeration before Proposition 5, symbolic pairs
+    lean: Letac.Rolls.drawing_count
+    module: LetacRollsSolution
+    status: proved
+  - source: Proposition 5, all admissible cubic tables up to exchange
+    lean: Letac.Rolls.admissible_tables
     module: LetacRollsSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.

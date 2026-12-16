@@ -58,3 +58,16 @@ theorem first_fraction (A B : Die) (h : uniform A B) (ha : A.light.Nonempty) (hb
 
 end Rolls
 end Letac
+
+namespace Letac.Rolls
+
+theorem drawing_count :
+    (Tables.next Expr.prior [Expr.comp]).length = 7 ∧ Tables.drawings.length = 106 :=
+  Tables.drawing_counts
+
+theorem admissible_tables :
+    (∀ x : Palette, Tables.admissible x ↔ x ∈ catalog ∨ Tables.swapCD x ∈ catalog) ∧
+    (∀ x ∈ catalog, Tables.swapCD x ∉ catalog) :=
+  ⟨Tables.match_iff,Tables.no_exchange⟩
+
+end Letac.Rolls

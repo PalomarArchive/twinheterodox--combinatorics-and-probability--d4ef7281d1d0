@@ -10,7 +10,9 @@
     "Letac.Rolls.independence_test",
     "Letac.Rolls.cubic_exclusions",
     "Letac.Rolls.normalization",
-    "Letac.Rolls.first_fraction"
+    "Letac.Rolls.first_fraction",
+    "Letac.Rolls.drawing_count",
+    "Letac.Rolls.admissible_tables"
   ],
   "definition_names": [],
   "permitted_axioms": [
