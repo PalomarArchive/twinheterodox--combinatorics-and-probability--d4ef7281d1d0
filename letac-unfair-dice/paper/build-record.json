@@ -36,11 +36,11 @@
   "layout_checks": {
     "unresolved_references_or_citations": false,
     "overfull_boxes": false,
-    "internal_link_annotations": 79,
+    "internal_link_annotations": 80,
     "external_link_annotations": 8,
     "embedded_files": 0,
     "lean_link_page": 9,
     "qpdf_structural_check_passed": true
   },
-  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/76c2a3de982a53259be479b6f7488faf4b618bf5/letac-unfair-dice/lean/README.md"
+  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/4e193f50d0dc339f79f1a407411ed3337f890a2b/letac-unfair-dice/lean/README.md"
 }
