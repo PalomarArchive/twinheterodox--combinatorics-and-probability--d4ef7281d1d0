@@ -10,7 +10,7 @@ variable {a b c d k n p : ℕ}
 
 theorem Hsucc (d n : ℕ) : H d (n+1) = H d n+n/d := sum_range_succ _ _
 
-theorem interior_floor (hd : 0 < d) (ht : level (a+1) (b+1) c d ≤ 1) :
+theorem interior_floor (hd : 0 < d) (ht : level (a + 1) (b + 1) c d ≤ 1) :
     H d (a+b+c+1) + H d (a+1) + H d (b+1) + H d (c+1) ≤
       H d (a+b+1) + H d (a+c+1) + H d (b+c+1) + (if d ≤ a+b+1 then 1 else 0) := by
   have he := floor_level hd (a+1) (b+1) c
@@ -41,7 +41,7 @@ theorem Bval (hp : p.Prime) (hk : Nat.log p n < k) :
   intro i hi
   exact Nat.factorization_factorial hp ((Nat.log_mono_right (mem_range.mp hi).le).trans_lt hk)
 
-theorem upper (h : Thin (a+1) (b+1) c) : F a b c ≤ L (a+b+1) := by
+theorem upper (h : Thin (a + 1) (b + 1) c) : F a b c ≤ L (a + b + 1) := by
   have he : top a b c ≤ bottom a b c * L (a+b+1) := by
     apply by_valuations (top_pos _ _ _) (Nat.mul_pos (bottom_pos _ _ _) (Lpos _))
     intro p hp

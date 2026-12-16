@@ -7,9 +7,9 @@ public import TilingBoxes.Growth
 namespace TilingBoxes
 variable {a b c : ℕ}
 
--- The finite rectangle comparisons normalize products and least common multiples.
 set_option maxHeartbeats 800000 in
-theorem small_growth (ha : 2 ≤ a) (h : a ≤ b) (hb : b ≤ 5) (hc : b+1 ≤ c)
+-- The finite rectangle comparisons normalize products and least common multiples.
+theorem small_growth (ha : 2 ≤ a) (h : a ≤ b) (hb : b ≤ 5) (hc : b + 1 ≤ c)
     (hh : b = 2 → 6 ≤ c) : (L (a+b+1) : ℚ) < F a b c := by
   let d := if b = 2 then 6 else b+1
   apply lt_of_lt_of_le _ (F_mono a b (show d ≤ c by unfold d;split <;> omega))
@@ -18,7 +18,7 @@ theorem small_growth (ha : 2 ≤ a) (h : a ≤ b) (hb : b ≤ 5) (hc : b+1 ≤ c
   unfold d
   interval_cases b <;> interval_cases a <;> decide +kernel
 
-theorem not_thin (ha : 2 ≤ a) (h : a ≤ b) (hc : b+1 ≤ c) : ¬Thin (a+1) (b+1) c := by
+theorem not_thin (ha : 2 ≤ a) (h : a ≤ b) (hc : b + 1 ≤ c) : ¬Thin (a + 1) (b + 1) c := by
   intro ht
   have hu := upper ht
   by_cases hb : 6 ≤ b

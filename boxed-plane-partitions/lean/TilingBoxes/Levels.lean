@@ -30,7 +30,7 @@ theorem strips (h : Fits a b c d r x y z k) :
     rw [← mul_add,← mul_add,h₁];ring
   omega
 
-private theorem position (hd : 0 < d) (hr : 0 < r) (h : d*k+r ≤ a+d*z ∧ a+d*z+r ≤ d*k+d) :
+private theorem position (hd : 0 < d) (hr : 0 < r) (h : d * k + r ≤ a + d * z ∧ a + d * z + r ≤ d * k + d) :
     d*(a/d)+d*z = d*k ∧ r ≤ a%d ∧ a%d+r ≤ d := by
   have ht := Nat.mod_add_div a d
   have hm := Nat.mod_lt a hd

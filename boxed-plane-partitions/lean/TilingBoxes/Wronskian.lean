@@ -50,7 +50,7 @@ theorem expand_prime (f : (ZMod p)[X]) : expand (ZMod p) p f = f^p := by
 
 /-- A positive excess of vanishing comes from a common Frobenius scale. -/
 theorem excess (f g : (ZMod p)[X]) (hc : IsCoprime f g)
-    (h : f.natDegree + g.natDegree < rootMultiplicity 0 f + rootMultiplicity 1 (f+g))
+    (h : f.natDegree + g.natDegree < rootMultiplicity 0 f + rootMultiplicity 1 (f + g))
     (hf : 0 < f.natDegree) :
     ∃ j a c m n : ℕ, rootMultiplicity 0 f = p^j*a ∧ rootMultiplicity 1 (f+g) = p^j*c ∧
       f.natDegree = p^j*m ∧ g.natDegree = p^j*n ∧ a+c = m+n+1 := by

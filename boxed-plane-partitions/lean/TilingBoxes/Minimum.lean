@@ -47,13 +47,10 @@ theorem presented_iff (a b c n : ℕ) : Generated (Presented a b c) n ↔
 theorem level_sort (a b c d : ℕ) :
     level (min a (min b c)) (max (min a b) (min (max a b) c)) (max a (max b c)) d =
       level a b c d := by
-  by_cases hab : a ≤ b <;> by_cases hbc : b ≤ c <;> by_cases hac : a ≤ c
-  all_goals
-    try have hba : b ≤ a := by omega
-    first
+  simp only [min_def,max_def]
+  split_ifs <;> first
     | exfalso; omega
-    | simp [min_def,max_def,hab,hbc,hac] <;> (try split_ifs <;> try (exfalso;omega)) <;>
-        simp only [level,add_assoc,add_left_comm,add_comm,min_assoc,min_left_comm,min_comm]
+    | simp only [level,add_assoc,add_left_comm,add_comm,min_assoc,min_left_comm,min_comm]
 
 theorem minimum_generators (a b c n : ℕ) : Generated (TilingGroup a b c) n ↔
     ∀ p : ℕ, p.Prime → ∀ j : ℕ, 0 < j → level a b c (p^j) ≤ n := by

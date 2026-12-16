@@ -36,7 +36,7 @@ theorem Lsum (hp : p.Prime) (hn : 0 < n) (hk : Nat.log p n < k) :
 
 def carry (m n d : ℕ) : ℕ := if d ≤ n%d+m%d then 1 else 0
 
-theorem choose_sum (hp : p.Prime) (hk : Nat.log p (m+n) < k) :
+theorem choose_sum (hp : p.Prime) (hk : Nat.log p (m + n) < k) :
     ((m+n).choose n).factorization p = ∑ j ∈ Ico 1 k, carry m n (p^j) := by
   rw [Nat.factorization_choose' hp hk]
   simp [carry]

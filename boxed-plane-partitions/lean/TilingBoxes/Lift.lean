@@ -8,7 +8,7 @@ namespace TilingBoxes
 open Polynomial
 
 theorem lift_level {a b c r p j : ℕ} [Fact p.Prime] (hr : 0 < r)
-    (h : r ≤ level a b c (p^j)) : ∃ F G : (ZMod p)[X], Witness a b c r F G := by
+    (h : r ≤ level a b c (p ^ j)) : ∃ F G : (ZMod p)[X], Witness a b c r F G := by
   obtain ⟨x,y,z,k,hx,hy,hz,he,hb⟩ := level_fits h hr
   obtain ⟨F,G,hf,hg,hF,hG,df,dg⟩ := center (ZMod p) hx hy hz he
   let d := p^j

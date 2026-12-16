@@ -18,14 +18,14 @@ theorem Hstep (hd : 0 < d) (n : ℕ) : H d (n+d) = H d n+n := by
   rw [Hsmall le_rfl,zero_add]
   simp [Nat.add_div_left _ hd,sum_add_distrib,H]
 
-theorem Htwo (hd : 0 < d) (h : n ≤ 2*d) : H d n = n-d := by
+theorem Htwo (hd : 0 < d) (h : n ≤ 2 * d) : H d n = n - d := by
   by_cases ht : n ≤ d
   · rw [Hsmall ht];omega
   have he := Hstep hd (n-d)
   rw [Nat.sub_add_cancel (by omega),Hsmall (show n-d ≤ d by omega)] at he
   omega
 
-theorem Hthree (hd : 0 < d) (h : n ≤ 3*d) : H d n = (n-d)+(n-2*d) := by
+theorem Hthree (hd : 0 < d) (h : n ≤ 3 * d) : H d n = (n - d) + (n - 2 * d) := by
   by_cases ht : n ≤ d
   · rw [Hsmall ht];omega
   have he := Hstep hd (n-d)

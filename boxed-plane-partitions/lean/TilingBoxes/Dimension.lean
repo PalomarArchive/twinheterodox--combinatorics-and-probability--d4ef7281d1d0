@@ -55,7 +55,7 @@ theorem witness_dim {F G : K[X]} (h : Witness a b c r F G) :
         hmul h.large P.property,hmul h.small P.property,dvd_mul_of_dvd_right h.high _,
         by rw [← mul_add];exact dvd_mul_of_dvd_right h.mult _⟩
       map_add' := by intros;apply Subtype.ext; simp [add_mul]
-      map_smul' := by intros;apply Subtype.ext; simp [smul_mul_assoc] }
+      map_smul' := by intros;apply Subtype.ext; simp }
   have hi : Function.Injective L := by
     intro P Q he
     exact Subtype.ext (mul_right_cancel₀ h.first (congrArg (fun t ↦ t.val.1) he))

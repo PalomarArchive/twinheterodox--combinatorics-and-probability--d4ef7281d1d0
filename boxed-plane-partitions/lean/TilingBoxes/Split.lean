@@ -42,8 +42,8 @@ theorem full_mem (v : Fin a → K) : full K a b c v ∈ degreeLT K (a+b+c) := by
   apply natDegree_mul_le.trans_lt
   rw [natDegree_pow,natDegree_X_sub_one];omega
 
-theorem low_unique {P F G : K[X]} (h : P = F+G) (hg : G ∈ degreeLT K b)
-    (hf : X^(a+b) ∣ F) : low K b P = G := by
+theorem low_unique {P F G : K[X]} (h : P = F + G) (hg : G ∈ degreeLT K b)
+    (hf : X ^ (a + b) ∣ F) : low K b P = G := by
   suffices h : (⟨_,low_lt P b⟩ : degreeLT K b) = ⟨_,hg⟩ from congrArg Subtype.val h
   apply (degreeLTEquiv K b).injective
   ext i

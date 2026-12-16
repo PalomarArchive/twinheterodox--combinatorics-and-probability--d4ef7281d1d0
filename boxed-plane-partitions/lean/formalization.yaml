@@ -1,9 +1,10 @@
 version: v0.4
 project:
   name: Boxes with cyclic tiling groups have one layer or size 2 × 2 × 4
-  description: The cyclicity classification and minimum number of generators of the integer
-    cokernel of the Carlitz matrix. The proof also verifies the cyclotomic product for the
-    MacMahon polynomial.
+  description: Cyclicity, generator counts, weighted Smith factors and prime components of tiling
+    groups of boxes. The formalization identifies the triangle presentation with the signed Carlitz
+    quotient, proves the determinantal ideal formula over rational Laurent polynomials and establishes
+    integral minor divisibility.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -39,8 +40,8 @@ sources:
   id: https://doi.org/10.37236/1645
   type: paper
   relationship: background
-  note: Identifies the tiling cokernel with the path matrix. The Lean development begins with
-    the latter presentation.
+  note: Background on the path presentation and the Laurent Smith problem. The ordinary triangle and
+    Carlitz presentations are identified directly in Lean.
 - title: 'Enumeration of matchings: problems and progress'
   authors:
   - J. Propp
@@ -63,21 +64,20 @@ sources:
   type: paper
   relationship: background
   note: Background on the polynomial representation of the rank problem.
-- title: A note on the weak Lefschetz property of monomial complete intersections in positive
-    characteristic
+- title: A note on the weak Lefschetz property of monomial complete intersections in positive characteristic
   authors:
   - H. Brenner
   - A. Kaid
   id: https://arxiv.org/abs/1003.0824
   type: paper
   relationship: background
-  note: Reports the syzygy gap theorem of Han used in the paper, with the proof reference to
-    Monsky. The Lean proof establishes the needed rank criterion directly.
+  note: Reports the syzygy gap theorem of Han used in the paper, with the proof reference to Monsky.
+    The Lean proof establishes the needed rank criterion directly.
 status:
-  scope: Theorems 1 and 2 in the signed ordinary Carlitz presentation, the dual rank statement
-    of Theorem 6, and the cleared MacMahon product. The weighted Smith form and the primary
-    decomposition in Theorem 6 are outside the scope. Only the separate Challenge contains
-    placeholders.
+  scope: Theorems 1, 2, 3 and 6, Corollary 5 and Lemma 7. The primary group formula applies when at
+    most two indices are active. The local diagonalization is for two rows. The weighted invariant
+    factors in arbitrary size are over the rational Laurent ring. The independent Challenge contains
+    the statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -90,47 +90,205 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Developed the proofs and prepared the manuscript and computations under human
-      direction. A separate AI model audited the draft and wrote an independent checker. See
-      https://hexagonmath.org/2611.00730v1#provenance
+    tool_setup: Developed the proofs and prepared the manuscript and computations under human direction.
+      A separate AI model audited the draft and wrote an independent checker. See https://hexagonmath.org/2611.00730v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Proof development and checking with Lean, Mathlib and Comparator. The later proof
+      work includes the triangle presentation, cyclotomic determinantal ideals, integer bounds and
+      primary groups.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
 fidelity:
-  divergences: The group is defined by the signed Carlitz matrix at q = 1 with sides sorted,
-    as in Sections 3 and 6. The identification with the triangle presentation and the combinatorial
-    interpretation of the volume product are external. The proof uses a Wronskian and Frobenius
-    descent in place of invoking a general syzygy gap formula. The generator theorem states
-    the equivalent bound for every natural number of generators.
+  divergences: The two triangle orientations use lattice coordinates. An explicit isomorphism gives
+    the signed Carlitz quotient. The volume polynomial is specified by its cyclotomic product and
+    the cleared MacMahon identity. The projection of stacks and the classical enumerative interpretation
+    are background. The weighted proof uses a scaled inverse and differentiation of minors in place
+    of the root-of-unity nullity argument of Lemma 4. All determinantal ideals and the divisibility
+    chain specify the rational Laurent Smith factors. The ordinary rank proof uses Wronskians and
+    Frobenius descent in place of the general syzygy gap theorem. The generator formula is stated
+    as a bound for each possible number of generators. With at most two active indices the smaller
+    padded multiplicity is the sum minus the maximum.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge imports only Mathlib and states the
+    targets separately from the proof library. The independent AI audit reported in the paper concerned
+    the manuscript.
 alignment:
   namespace: TilingBoxes
   statements:
-  - source: Theorem 1, cyclicity
+  - source: Theorem 1, cyclicity in the shortest-side presentation
     lean: TilingBoxes.cyclic_classification
     module: TilingBoxesSolution
     status: proved
-  - source: Theorem 1, exceptional isomorphism
+  - source: Theorem 1, the exceptional group of order 105
     lean: TilingBoxes.exceptional_iso
     module: TilingBoxesSolution
     status: proved
-  - source: Theorem 2
+  - source: Theorem 2, minimum in the shortest-side presentation
     lean: TilingBoxes.minimum_generators
     module: TilingBoxesSolution
     status: proved
-  - source: Theorem 6, dual form of the first assertion
+  - source: Theorem 6, dual rank criterion
     lean: TilingBoxes.rank_iff
     module: TilingBoxesSolution
     status: proved
-  - source: Section 7, cyclotomic exponents in MacMahon’s formula
+  - source: Section 7, cleared MacMahon product
     lean: TilingBoxes.macmahon
+    module: TilingBoxesSolution
+    status: proved
+  - source: Lemma 7, Gaussian factorial identity
+    lean: TilingBoxes.gaussian_factorial
+    module: TilingBoxesSolution
+    status: proved
+  - source: Lemma 7, monic common factor
+    lean: TilingBoxes.common_monic
+    module: TilingBoxesSolution
+    status: proved
+  - source: Lemma 7, greatest common divisor criterion
+    lean: TilingBoxes.common_dvd_iff
+    module: TilingBoxesSolution
+    status: proved
+  - source: Lemma 7, integral polynomial ideal of an interval
+    lean: TilingBoxes.interval_ideal
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, specialization of Gaussian coefficients
+    lean: TilingBoxes.gaussian_one
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, integer interval ideal
+    lean: TilingBoxes.interval_integer_ideal
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, signed Carlitz entry ideal
+    lean: TilingBoxes.carlitz_entry_ideal
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 2, weighted coefficients
+    lean: TilingBoxes.weighted_gaussian
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, entry ideal after mapping the variable to a unit
+    lean: TilingBoxes.weighted_ideal_map
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, common factor equals the first Smith polynomial
+    lean: TilingBoxes.first_common
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, integral Laurent entry ideal
+    lean: TilingBoxes.weighted_first_ideal
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, first integer Smith factor
+    lean: TilingBoxes.ordinary_first_ideal
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 3, divisibility chain
+    lean: TilingBoxes.smith_chain
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 3, product of Smith factors
+    lean: TilingBoxes.smith_volume
+    module: TilingBoxesSolution
+    status: proved
+  - source: Sections 2 and 3, determinant including its monomial
+    lean: TilingBoxes.carlitz_det
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 3, integral scaled inverse used in the alternative proof
+    lean: TilingBoxes.carlitz_clearing
+    module: TilingBoxesSolution
+    status: proved
+  - source: Corollary 5, integral polynomial minor divisibility
+    lean: TilingBoxes.polynomial_minors
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 3, products of initial factors
+    lean: TilingBoxes.prefix_product
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 3, all rational Laurent determinantal ideals
+    lean: TilingBoxes.weighted_smith
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 3, positions of the nonunit factors
+    lean: TilingBoxes.smith_nonunits
+    module: TilingBoxesSolution
+    status: proved
+  - source: Corollary 5, signed integer minor divisibility
+    lean: TilingBoxes.integer_minors
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 5, ordinary determinant up to sign
+    lean: TilingBoxes.ordinary_det
+    module: TilingBoxesSolution
+    status: proved
+  - source: Corollary 5, annihilator and least common multiple
+    lean: TilingBoxes.exponent_bound
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 1, order of the presented group
+    lean: TilingBoxes.group_order
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, exact range of active powers
+    lean: TilingBoxes.active_iff
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, valuation of the order
+    lean: TilingBoxes.order_valuation
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, valuation of the stated annihilator
+    lean: TilingBoxes.exponent_valuation
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, maximum multiplicity in the dual
+    lean: TilingBoxes.peak_rank
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, primary group when at most two indices are active
+    lean: TilingBoxes.primary_classification
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, sufficient condition on the cube of the prime
+    lean: TilingBoxes.two_active_of_cube
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, quotient modulo the prime
+    lean: TilingBoxes.ordinary_rank
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 1, isomorphism of the triangle and Carlitz presentations
+    lean: TilingBoxes.triangle_presentation
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 2, generator count for the triangle group
+    lean: TilingBoxes.triangle_generators
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 1, cyclicity of the triangle group
+    lean: TilingBoxes.triangle_cyclic
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, cyclic case of Kuperberg's question
+    lean: TilingBoxes.cyclic_order
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 6, Conlon's generator criterion for cubes
+    lean: TilingBoxes.cube_generators
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, both ordinary Smith factors for two rows
+    lean: TilingBoxes.ordinary_two_smith
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 8, local diagonalization for two rows
+    lean: TilingBoxes.local_smith_two
     module: TilingBoxesSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.

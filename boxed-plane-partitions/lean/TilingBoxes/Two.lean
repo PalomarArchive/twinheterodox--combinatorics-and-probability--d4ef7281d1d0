@@ -22,7 +22,7 @@ theorem by_valuations {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
   rw [Nat.factorization_eq_zero_of_not_prime m hp]
   exact Nat.zero_le _
 
-theorem carry_two (hd : 0 < d) (hc : d ≤ b%d+c%d) (ht : level 2 b c d ≤ 1) :
+theorem carry_two (hd : 0 < d) (hc : d ≤ b % d + c % d) (ht : level 2 b c d ≤ 1) :
     d ∣ (b+1)*(c+1) := by
   have step (m : ℕ) (he : m%d+1 = d) : d ∣ m+1 :=
     ⟨m/d+1,by have := Nat.mod_add_div m d;rw [mul_add,mul_one];omega⟩
@@ -52,7 +52,7 @@ theorem small_binomial (h : Thin 2 b c) : (c+b).choose b ≤ (b+1)*(c+1) := by
   obtain ⟨hi,hc⟩ := mem_filter.mp hi
   exact mem_filter.mpr ⟨hi,carry_two (pow_pos hp.pos _) hc (h p hp i (mem_Ico.mp hi).1)⟩
 
-theorem choose_grow (hb : 2 ≤ b) (hc : (b+1)*(c+1) < (c+b).choose b) :
+theorem choose_grow (hb : 2 ≤ b) (hc : (b + 1) * (c + 1) < (c + b).choose b) :
     (b+1)*(c+1+1) < (c+1+b).choose b := by
   have h := Nat.choose_mul_succ_eq (c+b) b
   rw [show c+b+1 = c+1+b by omega,show c+1+b-b = c+1 by omega] at h

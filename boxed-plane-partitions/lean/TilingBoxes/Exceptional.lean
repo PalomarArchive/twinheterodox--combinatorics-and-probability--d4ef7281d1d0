@@ -25,7 +25,13 @@ theorem residue_kernel : relations 2 2 4 = residue.ker := by
   · apply Submodule.span_le.mpr
     rintro _ ⟨j,rfl⟩
     apply LinearMap.mem_ker.mpr
-    fin_cases j <;> simp [entries.1,entries.2,residue] <;> decide
+    fin_cases j
+    · change residue (column 2 2 4 0) = 0
+      rw [entries.1]
+      decide
+    · change residue (column 2 2 4 1) = 0
+      rw [entries.2]
+      decide
   intro w hw
   obtain ⟨t,ht⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (9*w 0+5*w 1) 105).mp
     (LinearMap.mem_ker.mp hw)
@@ -50,8 +56,8 @@ theorem exceptional_iso : Nonempty (TilingGroup 2 2 4 ≃+ ZMod 105) := by
   rw [residue_kernel]
   exact ⟨(residue.quotKerEquivOfSurjective h).toAddEquiv⟩
 
--- The case split sorts three sides and expands all permutations of the exception.
 set_option maxHeartbeats 600000 in
+-- The case split sorts three sides and expands all permutations of the exception.
 theorem cyclic_classification (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     IsAddCyclic (TilingGroup a b c) ↔
     a = 1 ∨ b = 1 ∨ c = 1 ∨

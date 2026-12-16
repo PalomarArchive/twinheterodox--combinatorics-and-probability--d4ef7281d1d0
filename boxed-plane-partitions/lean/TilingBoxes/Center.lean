@@ -16,15 +16,15 @@ theorem natDegree_X_sub_one : (X - 1 : K[X]).natDegree = 1 := by
 theorem dim (K : Type*) [Field K] (n : ℕ) : finrank K (degreeLT K n) = n := by
   rw [(degreeLTEquiv K n).finrank_eq,finrank_pi,Fintype.card_fin]
 
-theorem bound {n : ℕ} (f : degreeLT K (n+1)) : (f : K[X]).natDegree ≤ n :=
+theorem bound {n : ℕ} (f : degreeLT K (n + 1)) : (f : K[X]).natDegree ≤ n :=
   natDegree_le_iff_degree_le.mpr (mem_degreeLE.mp (by rw [← degreeLT_succ_eq_degreeLE];exact f.property))
 
-theorem shiftBound (hx : x ≤ k) (f : degreeLT K (k-x+1)) (u : K[X]) (hu : u.natDegree = 1) :
+theorem shiftBound (hx : x ≤ k) (f : degreeLT K (k - x + 1)) (u : K[X]) (hu : u.natDegree = 1) :
     (u^x * (f : K[X])).natDegree ≤ k := by
   refine natDegree_mul_le.trans ?_
   rw [natDegree_pow,hu,mul_one];have := bound f;omega
 
-def centerMap (K : Type*) [Field K] (hx : x ≤ k) (hy : y ≤ k) (hz : z ≤ k) :
+def centerMap (K : Type*) [Field K] (hx : x ≤ k) (_hy : y ≤ k) (hz : z ≤ k) :
     (degreeLT K (k-x+1) × degreeLT K (k-y+1) × degreeLT K (k-z+1)) →ₗ[K] degreeLT K (k+1) where
   toFun v := ⟨X^x * (v.1 : K[X]) + (v.2.1 : K[X]) - (X-1)^z * (v.2.2 : K[X]),by
     rw [degreeLT_succ_eq_degreeLE,mem_degreeLE,← natDegree_le_iff_degree_le]
@@ -38,7 +38,7 @@ def centerMap (K : Type*) [Field K] (hx : x ≤ k) (hy : y ≤ k) (hz : z ≤ k)
       smul_sub,smul_add,mul_smul_comm]
 
 theorem center (K : Type*) [Field K] (hx : x ≤ k) (hy : y ≤ k) (hz : z ≤ k)
-    (he : x+y+z = 2*k+1) :
+    (he : x + y + z = 2 * k + 1) :
     ∃ F G : K[X], F ≠ 0 ∧ G ≠ 0 ∧ X^x ∣ F ∧ (X-1)^z ∣ F+G ∧
       F.natDegree ≤ k ∧ G.natDegree + y ≤ k := by
   let fd (n : ℕ) : FiniteDimensional K (degreeLT K n) :=

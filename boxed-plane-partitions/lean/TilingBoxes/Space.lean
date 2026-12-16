@@ -65,7 +65,7 @@ theorem nonzero {u : space K a b c} (h : u ≠ 0) : Witness a b c 1 u.val.1 u.va
 instance finiteSpace (K : Type*) [Field K] (a b c : ℕ) :
     FiniteDimensional K (space K a b c) := by
   let L := (left K a b c).codRestrict (degreeLT K (a+b+c)) (fun u ↦ u.property.1)
-  letI : FiniteDimensional K (degreeLT K (a+b+c)) :=
+  let _ : FiniteDimensional K (degreeLT K (a+b+c)) :=
     Module.Finite.equiv (degreeLTEquiv K _).symm
   apply Module.Finite.of_injective L
   apply (injective_iff_map_eq_zero L).mpr
