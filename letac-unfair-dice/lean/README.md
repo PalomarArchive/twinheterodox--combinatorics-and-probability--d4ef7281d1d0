@@ -8,7 +8,7 @@ Each die has a finite nonempty set of integer labels. Its probabilities are posi
 
 ## What Lean proves
 
-The [eight targets](comparator.json) have the following names in the `Letac` namespace.
+The [thirteen targets](comparator.json) have the following names in the `Letac` namespace.
 
 | Declaration | Statement |
 | --- | --- |
@@ -20,8 +20,17 @@ The [eight targets](comparator.json) have the following names in the `Letac` nam
 | `common_probability` | If the lighter labels on each die share one probability, both dice are fair. This strengthens the common-weight proposition using the [subsequent paper](https://hexagonmath.org/2612.00755v1). |
 | `position_splits` | The splits 2 + 4, 3 + 3, 2 + 5 and 3 + 4 are impossible. |
 | `single_splits` | The splits 1 + 6 and 1 + 7 are impossible. |
+| `weight_integral` | Every normalized weight is an algebraic integer. |
+| `coefficient_field` | The two lighter weights $a,c$ on the first die generate the field of all normalized weights on both dice. |
+| `relative_bound` | If $c$ has degree $D>1$ over $\mathbb Q(a)$, the other die has at least $2D$ lighter labels. The two weights can be interchanged. |
+| `six_bound` | With six lighter labels on the other die, both relative degrees are at most three. |
+| `affine_bound` | If $c=v+ra$ for rational $v,r$, the degree $d$ of $a$ satisfies $2d\le h+3$, where $h$ counts the other die’s lighter labels. |
 
-The coefficient-field results in [the appendix](../paper/field-bounds.tex) are outside these targets.
+## Coefficient fields
+
+The [appendix](../paper/field-bounds.tex) counts coefficients forced by conjugate factors. The Lean proof reads them directly from the convolution. A [linear functional](Letac/FieldProbe.lean) extracts one coordinate in the powers of a weight. Applying it from [both ends](Letac/FieldRay.lean) forces lighter labels at successive distances. In the relative case an [extra coefficient](Letac/FieldExtra.lean) differs from an integer by a nonzero integer multiple of the other lighter weight. This distinguishes it from the positions already counted. The [degree bounds](Letac/FieldBounds.lean) and [field equality](Letac/FieldClosure.lean) use the actual dice. The three further restrictions in the appendix assume the split $2+4$, which `position_splits` rules out altogether.
+
+The integrality argument adapts `Integral` and `Half` from the [probability-values formalization](https://github.com/twinheterodox/combinatorics-and-probability/tree/fe0a0e5a91a046b98721328e2530f933e9b3e063/letac-probability-values/lean). The linear construction adapts `Powers` from [four representations](https://github.com/twinheterodox/combinatorics-and-probability/tree/03ae9d4e65804b618c30566b2f09914ddc50a54e/letac-dice-and-representations/lean). All three arguments are included here so the project builds independently.
 
 ## How the proof works
 

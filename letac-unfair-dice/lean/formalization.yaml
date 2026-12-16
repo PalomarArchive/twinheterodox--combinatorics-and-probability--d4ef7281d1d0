@@ -3,8 +3,8 @@ project:
   name: Any counterexample to Letac's dice conjecture has at least eight labels of submaximal
     probability
   description: For two independent finite integer-valued dice with a uniform sum on its support,
-    at most seven labels below their respective maximum probabilities force both dice to be
-    fair. If one die has just one such label, the other has at least eight.
+    at most seven labels below their respective maximum probabilities force both dice to be fair.
+    If one die has just one such label, the other has at least eight.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -54,11 +54,19 @@ sources:
   relationship: other
   note: The later paper supplies the common-probability and least non-initial unit arguments.
     The Lean proof uses a finite correlation identity for the two-probability case.
-related_formalizations: []
+related_formalizations:
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/fe0a0e5a91a046b98721328e2530f933e9b3e063/letac-probability-values/lean
+  relationship: builds-on
+  note: Adapted the proofs of coefficient integrality and its consequences from LetacValues/Integral.lean
+    and Half.lean. No sibling import.
+- id: https://github.com/twinheterodox/combinatorics-and-probability/tree/03ae9d4e65804b618c30566b2f09914ddc50a54e/letac-dice-and-representations/lean
+  relationship: builds-on
+  note: Adapted the coordinate functional construction from LetacRolls/Powers.lean. No sibling
+    import.
 status:
-  scope: Eight unconditional targets cover both main theorems, existence and uniqueness for
-    at most eleven support labels, the twelve-label restriction, the common-probability case
-    and six excluded splits. The coefficient-field appendix is outside the scope.
+  scope: Thirteen unconditional targets cover both lighter-label bounds, existence and uniqueness
+    through eleven support labels, the twelve-label restriction, the common-probability case,
+    six excluded splits and the appendix on coefficient fields.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -71,26 +79,28 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Three Codex sessions developed the argument, ran the computations, wrote the
-      manuscript and checked the results under human direction. A separate audit included the
-      principal theorems and both finite verification routes. See https://hexagonmath.org/2612.00708v1#provenance
+    tool_setup: Three Codex sessions developed the argument, ran the computations, wrote the manuscript
+      and checked the results under human direction. A separate audit included the principal theorems
+      and both finite verification routes. See https://hexagonmath.org/2612.00708v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Codex wrote and checked the Lean proof locally with Mathlib. Python, Z3 and
-      HiGHS helped find cases and integer certificates. Lean verifies coverage, the arithmetic
-      contradictions and their application to actual dice. No solver or external archive is
-      a proof dependency.
+    tool_setup: Codex wrote and checked the Lean proof locally with Mathlib. Python, Z3 and HiGHS
+      helped find cases and integer certificates. Lean verifies coverage, the arithmetic contradictions
+      and their application to actual dice. No solver or external archive is a proof dependency.
+      Codex derived and formalized the degree estimates using linear coordinates and checked the
+      proofs with Lean.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers
     the subsequent Lean formalization.
 fidelity:
   divergences: A die has a finite nonempty integer support and a positive normalized real mass
-    function. Pair probabilities are products. The proof uses its own finite splits, exact
-    certificate arithmetic and a correlation estimate for the common-probability case. That
-    estimate establishes the stronger conclusion of the subsequent paper. The supplementary
-    coefficient-field results and the original computer proof traces are outside these statements.
-    Placeholders occur only in the independent Challenge.
+    function. Pair probabilities are products. The proof uses its own finite splits, exact certificate
+    arithmetic and a correlation estimate for the common-probability case. That estimate establishes
+    the stronger conclusion of the subsequent paper. The appendix uses linear coordinates in the
+    convolution in place of conjugate factors. The stronger impossibility of two plus four lighter
+    labels implies the three restrictions on that split. The original solver traces are separate.
+    Only the Challenge uses placeholders.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
@@ -128,6 +138,26 @@ alignment:
     status: proved
   - source: Section 4, the two single-label exclusions
     lean: Letac.single_splits
+    module: LetacSolution
+    status: proved
+  - source: Appendix, integrality of all normalized coefficients
+    lean: Letac.weight_integral
+    module: LetacSolution
+    status: proved
+  - source: Appendix, the joint coefficient field for two lighter labels
+    lean: Letac.coefficient_field
+    module: LetacSolution
+    status: proved
+  - source: Appendix, relative degree over the field of either weight
+    lean: Letac.relative_bound
+    module: LetacSolution
+    status: proved
+  - source: Appendix, the first open split with two and six lighter labels
+    lean: Letac.six_bound
+    module: LetacSolution
+    status: proved
+  - source: Appendix, absolute degree for rationally affine weights
+    lean: Letac.affine_bound
     module: LetacSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.

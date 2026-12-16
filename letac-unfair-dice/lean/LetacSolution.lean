@@ -43,4 +43,32 @@ theorem position_splits : excludes 2 4 ∧ excludes 3 3 ∧ excludes 2 5 ∧ exc
 theorem single_splits : excludes 1 6 ∧ excludes 1 7 :=
   ⟨no_one_six,no_one_seven⟩
 
+theorem weight_integral (A B : Die) (h : uniform A B) (x : ℤ) (hx : x ∈ A.labels) :
+    IsIntegral ℤ (A.weight x) :=
+  Fields.integral h hx
+
+theorem coefficient_field (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y}) (K : IntermediateField ℚ ℝ) :
+    ((∀ i ∈ A.labels, A.weight i ∈ K) ∧ (∀ i ∈ B.labels, B.weight i ∈ K)) ↔
+      A.weight x ∈ K ∧ A.weight y ∈ K :=
+  Fields.coefficient_field A B h x y hne hs K
+
+theorem relative_bound (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y})
+    (hd : 1 < (minpoly (IntermediateField.adjoin ℚ {A.weight x}) (A.weight y)).natDegree) :
+    2 * (minpoly (IntermediateField.adjoin ℚ {A.weight x}) (A.weight y)).natDegree ≤
+      B.light.card :=
+  Fields.relative_bound A B h x y hne hs hd
+
+theorem six_bound (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y}) (hb : B.light.card = 6) :
+    (minpoly (IntermediateField.adjoin ℚ {A.weight x}) (A.weight y)).natDegree ≤ 3 ∧
+    (minpoly (IntermediateField.adjoin ℚ {A.weight y}) (A.weight x)).natDegree ≤ 3 :=
+  Fields.six_bound A B h x y hne hs hb
+
+theorem affine_bound (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y}) (v r : ℚ) (he : A.weight y = (v:ℝ)+r*A.weight x) :
+    2 * (minpoly ℚ (A.weight x)).natDegree ≤ B.light.card + 3 :=
+  Fields.affine_bound A B h x y hne hs v r he
+
 end Letac

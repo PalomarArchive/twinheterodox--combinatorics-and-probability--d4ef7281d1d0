@@ -5,6 +5,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.Linarith
+public import Mathlib.RingTheory.PowerBasis
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
 @[expose] public section
 noncomputable section
@@ -31,6 +33,8 @@ def mass (A B : Die) (k : ℤ) :=
 
 def uniform (A B : Die) : Prop :=
   ∀ k l, (pairs A B k).Nonempty → (pairs A B l).Nonempty → mass A B k = mass A B l
+
+def Die.weight (A : Die) (x : ℤ) := A.p x / A.p (A.labels.min' A.nonempty)
 
 def distinctTotals (S T : Finset ℤ) : Prop :=
   Set.InjOn (fun t : ℤ × ℤ ↦ t.1 + t.2) ↑(S ×ˢ T)
@@ -65,5 +69,28 @@ theorem common_probability (A B : Die) (h : uniform A B) (a b : ℝ)
 theorem position_splits : excludes 2 4 ∧ excludes 3 3 ∧ excludes 2 5 ∧ excludes 3 4 := by sorry
 
 theorem single_splits : excludes 1 6 ∧ excludes 1 7 := by sorry
+
+theorem weight_integral (A B : Die) (h : uniform A B) (x : ℤ) (hx : x ∈ A.labels) :
+    IsIntegral ℤ (A.weight x) := by sorry
+
+theorem coefficient_field (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y}) (K : IntermediateField ℚ ℝ) :
+    ((∀ i ∈ A.labels, A.weight i ∈ K) ∧ (∀ i ∈ B.labels, B.weight i ∈ K)) ↔
+      A.weight x ∈ K ∧ A.weight y ∈ K := by sorry
+
+theorem relative_bound (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y})
+    (hd : 1 < (minpoly (IntermediateField.adjoin ℚ {A.weight x}) (A.weight y)).natDegree) :
+    2 * (minpoly (IntermediateField.adjoin ℚ {A.weight x}) (A.weight y)).natDegree ≤
+      B.light.card := by sorry
+
+theorem six_bound (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y}) (hb : B.light.card = 6) :
+    (minpoly (IntermediateField.adjoin ℚ {A.weight x}) (A.weight y)).natDegree ≤ 3 ∧
+    (minpoly (IntermediateField.adjoin ℚ {A.weight y}) (A.weight x)).natDegree ≤ 3 := by sorry
+
+theorem affine_bound (A B : Die) (h : uniform A B) (x y : ℤ) (hne : x ≠ y)
+    (hs : A.light = {x,y}) (v r : ℚ) (he : A.weight y = (v:ℝ)+r*A.weight x) :
+    2 * (minpoly ℚ (A.weight x)).natDegree ≤ B.light.card + 3 := by sorry
 
 end Letac
